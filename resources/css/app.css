@@ -2,8 +2,190 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../resources/views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Hijau utama Wisata Buken */
+    --color-brand-50: #f2f8f4;
+    --color-brand-100: #e6f1ea;
+    --color-brand-200: #c9e2d3;
+    --color-brand-300: #a5cfb4;
+    --color-brand-400: #6fb28a;
+    --color-brand-500: #3f8f63;
+    --color-brand-600: #286343;
+    --color-brand-700: #1f5136;
+    --color-brand-800: #1a4230;
+    --color-brand-900: #163827;
+    --color-brand-950: #0c2219;
+
+    /* Aksen air / teal dari desain */
+    --color-aqua-50: #f0fbfc;
+    --color-aqua-100: #d8f4f6;
+    --color-aqua-200: #b3e8ed;
+    --color-aqua-300: #7dd7df;
+    --color-aqua-400: #3cc3cf;
+    --color-aqua-500: #16b8c4;
+    --color-aqua-600: #0e9aa7;
+    --color-aqua-700: #0b7d8a;
+    --color-aqua-800: #0b646f;
+    --color-aqua-900: #0c525c;
+
+    /* Netral hangat pengganti sand */
+    --color-sand-50: #f8faf9;
+    --color-sand-100: #f1f5f4;
+    --color-sand-200: #e5ece9;
+    --color-sand-300: #d5e0db;
+    --color-sand-400: #b9c9c2;
+    --color-sand-500: #94a8a0;
+    --color-sand-600: #738487;
+    --color-sand-700: #5b6b6d;
+    --color-sand-800: #475558;
+    --color-sand-900: #374649;
+    --color-sand-950: #203c3f;
+
+    --color-ink: #203c3f;
+    --color-muted: #738487;
+    --color-faint: #98a7a9;
+    --color-mist: #eaf3e8;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    ::selection {
+        background: #b3e8ed;
+        color: #163827;
+    }
+}
+
+@layer components {
+    .page {
+        @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-aqua-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-aqua-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-green {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-[#e2e8e6] transition hover:bg-sand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-muted transition hover:bg-sand-100 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-500 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .btn-pill {
+        @apply rounded-full;
+    }
+
+    .card {
+        @apply rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(32,60,63,0.04),0_8px_24px_-16px_rgba(32,60,63,0.18)] ring-1 ring-[#eef2f0];
+    }
+
+    .label {
+        @apply mb-1.5 block text-xs font-semibold text-[#374151];
+    }
+
+    .input {
+        @apply block w-full rounded-lg border-0 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm ring-1 ring-[#e2e8e6] transition placeholder:text-[#9ca3af] focus:ring-2 focus:ring-aqua-500;
+    }
+
+    .input-error {
+        @apply ring-2 ring-rose-400 focus:ring-rose-500;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-xs font-medium text-rose-600;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto rounded-xl bg-white shadow-[0_1px_2px_rgba(32,60,63,0.04)] ring-1 ring-[#eef2f0];
+    }
+
+    .table {
+        @apply w-full min-w-[640px] text-left text-sm;
+    }
+
+    .table thead th {
+        @apply whitespace-nowrap border-b border-[#eef2f0] bg-[#f7f9fa] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted;
+    }
+
+    .table tbody td {
+        @apply border-b border-[#f1f5f4] px-4 py-3 align-middle text-[13px] text-ink;
+    }
+
+    .table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .table tbody tr:hover {
+        @apply bg-[#f8fbfa];
+    }
+
+    .stat-card {
+        @apply rounded-xl bg-white p-[18px] shadow-[0_1px_2px_rgba(32,60,63,0.04)] ring-1 ring-[#eef2f0];
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition;
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-aqua-600;
+    }
+
+    .section-title {
+        @apply font-sans text-[26px] font-extrabold tracking-tight text-brand-600 sm:text-[30px];
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 ring-1 ring-brand-100;
+    }
+
+    .icon-btn {
+        @apply grid h-9 w-9 place-items-center rounded-lg text-muted transition hover:bg-sand-100 hover:text-ink;
+    }
+}
+
+@layer utilities {
+    .text-shadow-hero {
+        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .admin-shell {
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
 }
