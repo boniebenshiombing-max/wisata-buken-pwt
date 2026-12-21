@@ -1,0 +1,155 @@
+@extends('layouts.pengunjung')
+
+@section('title', 'Kode Reservasi ' . $reservasi->kode_reservasi . ' — Wisata Buken')
+@section('body_bg', 'bg-[#f9fafb]')
+
+@php($footerVariant = 'homestay')
+
+@section('content')
+    <x-pengunjung.hero-reservasi image="images/hero-homestay.png" height-class="min-h-[190px] py-6" />
+
+    <section class="mx-auto flex w-full max-w-[1000px] flex-col gap-7 px-6 pb-16 pt-10">
+        <x-pengunjung.stepper :current-step="$reservasi->sudah_lunas ? 4 : 3" />
+
+        <div class="overflow-hidden rounded-2xl border border-[#e5ecec] bg-white shadow-xs">
+            {{-- Header Status --}}
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e5ecec] bg-[#f7f9fa] px-6 py-5">
+                <div>
+                    <p class="text-[12px] font-semibold uppercase tracking-wider text-[#738487]">
+                        Bukti Kode Reservasi Wisata Buken
+                    </p>
+                    <h2 class="mt-1 text-[22px] font-extrabold text-[#203c3f]">
+                        {{ $reservasi->sudah_lunas ? 'Pembayaran Lunas di Tempat' : 'Menunggu Pembayaran di Kasir' }}
+                    </h2>
+                </div>
+
+                @if ($reservasi->sudah_lunas)
+                    <span class="inline-flex items-center gap-2 rounded-full bg-[#ebf5ee] px-4 py-1.5 text-[13px] font-bold text-[#286343]">
+                        <span class="size-2 rounded-full bg-[#286343]"></span>
+                        Lunas ({{ $reservasi->metode_pembayaran }})
+                    </span>
+                @else
+                    <span class="inline-flex items-center gap-2 rounded-full bg-[#fff3e7] px-4 py-1.5 text-[13px] font-bold text-[#a8662e]">
+                        <span class="size-2 rounded-full bg-[#a8662e]"></span>
+                        Menunggu Pembayaran
+                    </span>
+                @endif
+            </div>
+
+            {{-- Blok Kode Reservasi Utama --}}
+            <div class="flex flex-col items-center justify-between gap-4 border-b border-[#e5ecec] bg-[#f0fbfc] px-6 py-7 sm:flex-row">
+                <div>
+                    <p class="text-[12px] font-semibold text-[#0e9aa7]">KODE RESERVASI ANDA</p>
+                    <p id="kode-reservasi-text" class="mt-1 font-mono text-[28px] font-extrabold tracking-wider text-[#203c3f]">
+                        {{ $reservasi->kode_reservasi }}
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button
+                        type="button"
+                        id="copy-kode-btn"
+                        class="cursor-pointer rounded-xl bg-[#16b8c4] px-5 py-2.5 text-[13px] font-bold text-white shadow-xs transition hover:bg-[#0e9aa7]"
+                    >
+                        Salin Kode
+                    </button>
+                    <button
+                        type="button"
+                        onclick="window.print()"
+                        class="cursor-pointer rounded-xl border border-[#e5ecec] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#203c3f] transition hover:bg-[#f7f9fa]"
+                    >
+                        Cetak Bukti
+                    </button>
+                </div>
+            </div>
+
+            {{-- Rincian Reservasi & Panduan Pembayaran --}}
+            <div class="grid grid-cols-1 gap-6 p-6 md:grid-cols-12">
+                <div class="flex flex-col gap-4 md:col-span-7">
+                    <h3 class="text-[15px] font-bold text-[#111827]">Rincian Reservasi</h3>
+
+                    <dl class="grid grid-cols-2 gap-y-3 text-[14px]">
+                        <dt class="text-[#738487]">Nama Pemesan</dt>
+                        <dd class="font-semibold text-[#203c3f]">{{ $reservasi->nama_tamu }}</dd>
+
+                        <dt class="text-[#738487]">No. HP</dt>
+                        <dd class="font-semibold text-[#203c3f]">{{ $reservasi->no_hp ?? '-' }}</dd>
+
+                        <dt class="text-[#738487]">Layanan</dt>
+                        <dd class="font-semibold text-[#203c3f]">
+                            {{ $reservasi->nama_layanan }}
+                            <span class="ml-1 text-[12px] font-normal text-[#738487]">({{ ucfirst($reservasi->jenis) }})</span>
+                        </dd>
+
+                        <dt class="text-[#738487]">Tanggal {{ $reservasi->jenis === 'homestay' ? 'Check-in' : 'Kunjungan' }}</dt>
+                        <dd class="font-semibold text-[#203c3f]">{{ $reservasi->tanggal_formatted }}</dd>
+
+                        @if ($reservasi->tanggal_checkout)
+                            <dt class="text-[#738487]">Check-out</dt>
+                            <dd class="font-semibold text-[#203c3f]">
+                                {{ $reservasi->tanggal_checkout->locale('id')->translatedFormat('d F Y') }}
+                            </dd>
+                        @endif
+
+                        <dt class="text-[#738487]">{{ $reservasi->jenis === 'homestay' ? 'Jumlah Tamu' : 'Jumlah Tiket' }}</dt>
+                        <dd class="font-semibold text-[#203c3f]">{{ $reservasi->jumlah_tamu }} {{ $reservasi->jenis === 'homestay' ? 'orang' : 'tiket' }}</dd>
+
+                        <dt class="text-[#738487]">Total Tagihan</dt>
+                        <dd class="text-[17px] font-extrabold text-[#286343]">
+                            Rp{{ number_format($reservasi->total_harga, 0, ',', '.') }}
+                        </dd>
+                    </dl>
+                </div>
+
+                <div class="flex flex-col justify-between gap-4 rounded-xl bg-[#f8faf9] p-5 md:col-span-5">
+                    <div class="flex flex-col gap-2.5">
+                        <h3 class="text-[15px] font-bold text-[#203c3f]">Cara Pembayaran di Tempat</h3>
+                        @if ($reservasi->sudah_lunas)
+                            <p class="text-[13px] leading-relaxed text-[#286343]">
+                                Pembayaran telah diterima oleh kasir melalui <strong>{{ $reservasi->metode_pembayaran }}</strong>
+                                @if ($reservasi->dibayar_pada)
+                                    pada {{ $reservasi->dibayar_pada->locale('id')->translatedFormat('d F Y, H:i') }}.
+                                @endif
+                                Selamat menikmati kunjungan di Wisata Buken!
+                            </p>
+                        @else
+                            <ol class="list-decimal space-y-1.5 pl-4 text-[13px] leading-relaxed text-[#4b5563]">
+                                <li>Datang langsung ke lokasi <strong>Wisata Buken</strong>.</li>
+                                <li>Sebutkan atau tunjukkan kode <strong>{{ $reservasi->kode_reservasi }}</strong> ke Admin/Kasir.</li>
+                                <li>Lakukan pembayaran di tempat menggunakan <strong>QRIS</strong> atau <strong>Tunai</strong>.</li>
+                            </ol>
+                        @endif
+                    </div>
+
+                    <div class="flex flex-col gap-2 pt-2">
+                        <a href="{{ route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi]) }}"
+                           class="flex w-full items-center justify-center rounded-xl border border-[#16b8c4] bg-white px-4 py-2 text-[13px] font-semibold text-[#0e9aa7] transition hover:bg-[#f0fbfc]">
+                            Muat Ulang Status Pembayaran
+                        </a>
+                        <a href="{{ route('pengunjung.reservasi.homestay') }}"
+                           class="flex w-full items-center justify-center rounded-xl bg-[#286343] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#245b3f]">
+                            Buat Reservasi Lain
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
+
+@push('scripts')
+<script>
+    document.getElementById('copy-kode-btn')?.addEventListener('click', async function () {
+        const kode = document.getElementById('kode-reservasi-text')?.textContent.trim();
+        if (!kode) return;
+        try {
+            await navigator.clipboard.writeText(kode);
+            const original = this.textContent;
+            this.textContent = 'Kode Tersalin ✓';
+            setTimeout(() => { this.textContent = original; }, 2000);
+        } catch (_) {
+            alert('Kode reservasi Anda: ' + kode);
+        }
+    });
+</script>
+@endpush
