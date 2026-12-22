@@ -69,7 +69,7 @@ class User extends Authenticatable
     public function dashboardRoute(): string
     {
         return match ($this->role) {
-            self::ROLE_ADMIN => route('admin.pekerjaan.karyawan.index'),
+            self::ROLE_ADMIN => route('admin.reservasi.index'),
             self::ROLE_PEKERJA => route('pekerja.dashboard'),
             default => route('home'),
         };
