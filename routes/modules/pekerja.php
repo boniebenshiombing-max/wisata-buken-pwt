@@ -16,7 +16,16 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin/pekerjaan')->name('admi
         ->except(['show']);
 });
 
-Route::middleware(['auth', 'role:pekerja'])->prefix('pekerja')->name('pekerja.')->group(function () {
-    Route::get('/', WorkerDashboardController::class)->name('dashboard');
-    Route::get('jadwal', [WorkerScheduleController::class, 'index'])->name('jadwal.index');
-});
+Route::middleware(['auth', 'role:pekerja'])
+    ->prefix('pekerja')
+    ->name('pekerja.')
+    ->group(function () {
+        Route::get('/', WorkerDashboardController::class)
+            ->name('dashboard');
+
+        Route::get('jadwal', [WorkerScheduleController::class, 'index'])
+            ->name('jadwal.index');
+
+        Route::get('jadwal/semua', [WorkerScheduleController::class, 'all'])
+            ->name('jadwal.semua');
+    });
