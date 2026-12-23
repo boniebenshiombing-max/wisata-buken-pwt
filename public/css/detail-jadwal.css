@@ -1,0 +1,176 @@
+/* Tombol Detail Jadwal */
+.detail-schedule-button {
+    color: #159da3;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.detail-schedule-button:hover {
+    color: #087c82;
+}
+
+.detail-schedule-button span {
+    margin-left: 5px;
+    font-size: 16px;
+}
+
+/* Modal Overlay */
+.detail-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 43, 47, .58);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+/* Menampilkan modal berdasarkan ID yang dituju */
+.detail-modal-overlay:target {
+    display: flex;
+}
+
+/* Kotak Modal */
+.detail-modal {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .18);
+}
+
+.detail-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 25px;
+    border-bottom: 1px solid #edf0f1;
+}
+
+.detail-modal-header h2 {
+    font-size: 16px;
+    margin: 0;
+    color: #263238;
+}
+
+.detail-modal-x {
+    width: 27px;
+    height: 27px;
+    border: 1px solid #dce2e4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #65747a;
+    font-size: 19px;
+}
+
+.detail-modal-body {
+    padding: 22px 25px;
+}
+
+.detail-modal-task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.detail-modal-task > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.detail-modal-icon {
+    font-size: 19px;
+    color: #829397;
+}
+
+.detail-modal-status {
+    background: #e9f7ef;
+    color: #34875a;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.detail-modal-information {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding-bottom: 24px;
+}
+
+.detail-information-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.detail-information-row > span {
+    color: #849397;
+    font-size: 16px;
+    min-width: 17px;
+}
+
+.detail-information-row p {
+    margin: 0;
+    color: #536166;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.detail-modal-team {
+    border-top: 1px solid #edf0f1;
+    padding-top: 19px;
+}
+
+.detail-modal-team h3 {
+    font-size: 13px;
+    margin: 0 0 9px;
+}
+
+.detail-modal-team p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #68777c;
+    margin: 0;
+}
+
+.detail-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 25px 22px;
+}
+
+.detail-modal-footer a {
+    border-radius: 7px;
+    padding: 10px 18px;
+    background: #16a6ad;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.detail-modal-footer a:hover {
+    background: #128c93;
+}
+
+@media (max-width: 600px) {
+    .detail-modal {
+        max-width: 100%;
+    }
+
+    .detail-modal-body {
+        padding: 18px;
+    }
+}
