@@ -4,19 +4,7 @@
 @section('heading', 'Reservasi')
 @section('subheading', 'Cari kode reservasi pengunjung dan konfirmasi pembayaran di tempat (QRIS atau Tunai).')
 
-@section('actions')
-    <button type="button" id="open-manual-reservasi" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#16b8c4] px-4 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0e9aa7]">
-        <span aria-hidden="true">+</span> Reservasi manual
-    </button>
-@endsection
-
 @section('content')
-    @if (session('reservasi_manual_sukses'))
-        <div class="rounded-xl border border-[#286343]/20 bg-[#ebf5ee] px-4 py-3 text-[13px] font-medium text-[#286343]">
-            {{ session('reservasi_manual_sukses') }}
-        </div>
-    @endif
-
     @if (session('pembayaran_sukses'))
         <div class="rounded-xl border border-[#286343]/20 bg-[#ebf5ee] px-4 py-3 text-[13px] font-medium text-[#286343]">
             {{ session('pembayaran_sukses') }}
@@ -69,66 +57,6 @@
         </div>
     </form>
 
-    {{-- Form reservasi manual --}}
-    <div id="modal-reservasi-manual" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-[#203c3f]/40 p-4">
-        <div class="my-auto w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
-            <div class="flex items-start justify-between gap-4 border-b border-[#e5ecec] pb-4">
-                <div>
-                    <h2 class="text-[18px] font-bold text-[#203c3f]">Tambah reservasi manual</h2>
-                    <p class="mt-1 text-[12px] text-[#738487]">Masukkan data tamu yang diterima langsung oleh resepsionis.</p>
-                </div>
-                <button type="button" id="close-manual-reservasi" aria-label="Tutup" class="cursor-pointer text-[22px] leading-none text-[#738487] hover:text-[#203c3f]">&times;</button>
-            </div>
-
-            <form method="POST" action="{{ route('admin.reservasi.manual.store') }}" class="mt-5 grid gap-4 sm:grid-cols-2">
-                @csrf
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Nama tamu
-                    <input name="nama_tamu" value="{{ old('nama_tamu') }}" required maxlength="120" autocomplete="name" class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Nomor HP
-                    <input name="no_hp" value="{{ old('no_hp') }}" maxlength="20" autocomplete="tel" placeholder="Opsional" class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Jenis reservasi
-                    <select name="jenis" id="manual-jenis" required class="h-10 rounded-lg border border-[#dfe7e7] bg-white px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                        <option value="tiket" @selected(old('jenis', 'tiket') === 'tiket')>Tiket</option>
-                        <option value="homestay" @selected(old('jenis') === 'homestay')>Homestay</option>
-                    </select>
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Layanan / kamar
-                    <input name="nama_layanan" value="{{ old('nama_layanan') }}" required maxlength="120" placeholder="Contoh: Tiket Dewasa / Pondok Anggrek" class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Tanggal reservasi / check-in
-                    <input type="date" name="tanggal_reservasi" value="{{ old('tanggal_reservasi', now()->toDateString()) }}" min="{{ now()->toDateString() }}" required class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label id="manual-checkout-wrap" class="hidden flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Tanggal check-out
-                    <input type="date" name="tanggal_checkout" value="{{ old('tanggal_checkout') }}" class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Jumlah tamu / tiket
-                    <input type="number" name="jumlah_tamu" value="{{ old('jumlah_tamu', 1) }}" min="1" max="100" required class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f]">
-                    Harga satuan / malam (Rp)
-                    <input type="number" name="harga_per_malam" value="{{ old('harga_per_malam', 0) }}" min="0" step="1000" required class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <label class="flex flex-col gap-1.5 text-[12px] font-semibold text-[#203c3f] sm:col-span-2">
-                    Total tagihan (Rp)
-                    <input type="number" name="total_harga" value="{{ old('total_harga', 0) }}" min="0" step="1000" required class="h-10 rounded-lg border border-[#dfe7e7] px-3 font-normal focus:border-[#16b8c4] focus:outline-none">
-                </label>
-                <div class="flex justify-end gap-2 border-t border-[#e5ecec] pt-4 sm:col-span-2">
-                    <button type="button" id="cancel-manual-reservasi" class="rounded-lg border border-[#e5ecec] px-4 py-2 text-[13px] font-semibold text-[#738487] hover:bg-[#f7f9fa]">Batal</button>
-                    <button type="submit" class="rounded-lg bg-[#16b8c4] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#0e9aa7]">Simpan reservasi</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     {{-- Tabel Tamu & Konfirmasi Pembayaran --}}
     <div class="overflow-x-auto rounded-xl bg-white shadow-[0_3px_16px_0_rgba(36,72,74,0.03)]">
         <div class="min-w-[780px]">
@@ -144,11 +72,6 @@
                 @php($badge = $item->status_badge)
                 <div class="flex min-h-[84px] items-center gap-4 border-b border-[#e5ecec] px-5 py-2.5 last:border-b-0">
                     <div class="flex min-w-0 flex-1 items-center gap-3">
-                        <img
-                            src="{{ asset($item->avatar_path) }}"
-                            alt="{{ $item->nama_tamu }}"
-                            class="h-[60px] w-[68px] shrink-0 rounded-[6px] object-cover"
-                        >
                         <div class="min-w-0 flex flex-col gap-1">
                             <p class="truncate text-[13px] font-semibold text-[#203c3f]">
                                 {{ $item->nama_tamu }}
@@ -331,38 +254,6 @@
             modal?.addEventListener('click', (event) => {
                 if (event.target === modal) closeModal();
             });
-
-            const manualModal = document.getElementById('modal-reservasi-manual');
-            const manualJenis = document.getElementById('manual-jenis');
-            const checkoutWrap = document.getElementById('manual-checkout-wrap');
-            const checkoutInput = checkoutWrap?.querySelector('input');
-            const openManualModal = () => {
-                manualModal?.classList.remove('hidden');
-                manualModal?.classList.add('flex');
-            };
-            const closeManualModal = () => {
-                manualModal?.classList.add('hidden');
-                manualModal?.classList.remove('flex');
-            };
-            const syncCheckoutField = () => {
-                const needsCheckout = manualJenis?.value === 'homestay';
-                checkoutWrap?.classList.toggle('hidden', !needsCheckout);
-                checkoutWrap?.classList.toggle('flex', needsCheckout);
-                if (checkoutInput) checkoutInput.required = needsCheckout;
-            };
-
-            document.getElementById('open-manual-reservasi')?.addEventListener('click', openManualModal);
-            document.getElementById('close-manual-reservasi')?.addEventListener('click', closeManualModal);
-            document.getElementById('cancel-manual-reservasi')?.addEventListener('click', closeManualModal);
-            manualModal?.addEventListener('click', (event) => {
-                if (event.target === manualModal) closeManualModal();
-            });
-            manualJenis?.addEventListener('change', syncCheckoutField);
-            syncCheckoutField();
-
-            @if ($errors->hasAny(['nama_tamu', 'no_hp', 'jenis', 'nama_layanan', 'tanggal_reservasi', 'tanggal_checkout', 'jumlah_tamu', 'harga_per_malam', 'total_harga']))
-                openManualModal();
-            @endif
         });
     </script>
 @endsection

@@ -7,6 +7,7 @@ use App\Http\Requests\StoreHomestayReservasiRequest;
 use App\Http\Requests\StoreTiketReservasiRequest;
 use App\Models\Reservasi;
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -22,13 +23,13 @@ class ReservasiController extends Controller
             'tiket-dewasa' => [
                 'slug' => 'tiket-dewasa',
                 'nama' => 'Tiket Dewasa',
-                'deskripsi' => 'Berlaku 1 hari · Buka [JAM]',
+                'deskripsi' => 'Untuk pengunjung usia diatas 5 tahun',
                 'harga' => 25000,
             ],
             'tiket-anak' => [
                 'slug' => 'tiket-anak',
                 'nama' => 'Tiket Anak',
-                'deskripsi' => 'Usia 3–12 tahun',
+                'deskripsi' => 'Untuk anak usia maksimal 5 tahun',
                 'harga' => 15000,
             ],
             'tiket-rombongan' => [
@@ -49,25 +50,43 @@ class ReservasiController extends Controller
             'pondok-anggrek' => [
                 'slug' => 'pondok-anggrek',
                 'nama' => 'Pondok Anggrek',
-                'deskripsi' => '2 tamu · Wi-Fi, AC',
+                'deskripsi' => 'Wi-Fi, AC',
                 'harga' => 450000,
                 'gambar' => 'images/pondok-anggrek.png',
+                'unit' => 3,
             ],
             'pondok-cempaka' => [
                 'slug' => 'pondok-cempaka',
                 'nama' => 'Pondok Cempaka',
-                'deskripsi' => '4 tamu · 42 m²',
+                'deskripsi' => 'Wi-Fi, AC',
                 'harga' => 650000,
                 'gambar' => 'images/pondok-cempaka.png',
+                'unit' => 2,
             ],
             'pondok-mawar' => [
                 'slug' => 'pondok-mawar',
                 'nama' => 'Pondok Mawar',
-                'deskripsi' => '3 tamu · 28 m²',
+                'deskripsi' => 'Wi-Fi, AC',
                 'harga' => 350000,
                 'gambar' => 'images/pondok-mawar.png',
+                'unit' => 1,
             ],
         ];
+    }
+
+    public function beranda(): View
+    {
+        $kamarTersedia = [];
+        $checkIn = Carbon::today();
+        $checkOut = Carbon::tomorrow();
+
+        foreach ($this->homestayOptions() as $slug => $kamar) {
+            $kamarTersedia[$slug] = $this->kamarTersedia($kamar, $checkIn, $checkOut);
+        }
+
+        return view('pengunjung.beranda', [
+            'kamarTersedia' => $kamarTersedia,
+        ]);
     }
 
     public function tiket(): View
@@ -108,11 +127,19 @@ class ReservasiController extends Controller
             ->with('reservasi_baru', true);
     }
 
-    public function homestay(): View
+    public function homestay(Request $request): View
     {
+        $homestayOptions = $this->homestayOptions();
+        $kamarSlug = (string) $request->query('kamar', 'pondok-anggrek');
+
+        if (! array_key_exists($kamarSlug, $homestayOptions)) {
+            $kamarSlug = 'pondok-anggrek';
+        }
+
         return view('pengunjung.reservasi.homestay', [
             'activeTab' => 'homestay',
-            'homestayOptions' => array_values($this->homestayOptions()),
+            'homestayOptions' => array_values($homestayOptions),
+            'selectedRoomSlug' => $kamarSlug,
         ]);
     }
 
@@ -123,6 +150,13 @@ class ReservasiController extends Controller
 
         $checkIn = Carbon::parse($validated['check_in']);
         $checkOut = Carbon::parse($validated['check_out']);
+
+        if (! $this->kamarTersedia($kamar, $checkIn, $checkOut)) {
+            return back()
+                ->withInput()
+                ->withErrors(['kamar_slug' => "{$kamar['nama']} sudah penuh pada tanggal tersebut. Silakan pilih kamar atau tanggal lain."]);
+        }
+
         $malam = max(1, $checkIn->diffInDays($checkOut));
         $totalHarga = $malam * $kamar['harga'];
 
@@ -149,6 +183,19 @@ class ReservasiController extends Controller
             ->with('reservasi_baru', true);
     }
 
+    private function kamarTersedia(array $kamar, CarbonInterface $checkIn, CarbonInterface $checkOut): bool
+    {
+        $reservasiAktif = Reservasi::query()
+            ->where('jenis', 'homestay')
+            ->where('nama_layanan', $kamar['nama'])
+            ->where('status', '!=', Reservasi::STATUS_DIBATALKAN)
+            ->whereDate('tanggal_reservasi', '<', $checkOut->toDateString())
+            ->whereDate('tanggal_checkout', '>', $checkIn->toDateString())
+            ->count();
+
+        return $reservasiAktif < $kamar['unit'];
+    }
+
     /**
      * Tampilkan halaman bukti & kode reservasi otomatis untuk ditunjukkan ke Admin/Kasir.
      */
@@ -159,6 +206,25 @@ class ReservasiController extends Controller
         return view('pengunjung.reservasi.bukti', [
             'reservasi' => $reservasi,
         ]);
+    }
+
+    public function batalkan(string $kode): RedirectResponse
+    {
+        $reservasi = Reservasi::where('kode_reservasi', strtoupper($kode))->firstOrFail();
+
+        if ($reservasi->status !== Reservasi::STATUS_MENUNGGU || $reservasi->sudah_lunas) {
+            return redirect()
+                ->route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi])
+                ->withErrors(['pembatalan' => 'Reservasi ini tidak dapat dibatalkan karena statusnya sudah berubah.']);
+        }
+
+        $reservasi->update([
+            'status' => Reservasi::STATUS_DIBATALKAN,
+        ]);
+
+        return redirect()
+            ->route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi])
+            ->with('pembatalan_sukses', 'Reservasi berhasil dibatalkan.');
     }
 
     /**

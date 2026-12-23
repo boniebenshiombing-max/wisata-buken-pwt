@@ -11,13 +11,13 @@
     ];
     $promo = [
         ['label' => 'HEMAT 20%', 'nama' => 'Promo Weekday', 'target' => 'Senin – Kamis', 'deskripsi' => 'Menginap di hari kerja dapat potongan 20% untuk semua tipe kamar. Berlaku sampai akhir bulan.'],
-        ['label' => 'FAVORIT', 'nama' => 'Paket Keluarga', 'target' => '2 dewasa + 2 anak', 'deskripsi' => 'Satu malam di homestay Bougenville plus 4 tiket kolam renang dan sarapan keluarga.'],
+        ['label' => 'FAVORIT', 'nama' => 'Paket Keluarga', 'target' => '2 dewasa + 2 anak', 'deskripsi' => 'Satu malam di penginapan Bougenville plus 4 tiket kolam renang dan sarapan keluarga.'],
         ['label' => 'SERU', 'nama' => 'Camping Ceria', 'target' => 'Akhir pekan', 'deskripsi' => 'Sewa area camping sudah termasuk api unggun dan pemandu lokal. Cocok untuk komunitas.'],
     ];
     $kamar = [
-        ['label' => 'STANDAR', 'nama' => 'Kamar Melati', 'harga' => 250000, 'tamu' => 'Maks. 2 tamu', 'unit' => '3 unit', 'deskripsi' => 'Kamar nyaman dengan kasur queen, kipas angin, dan kamar mandi dalam.', 'foto' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85'],
-        ['label' => 'DELUXE', 'nama' => 'Kamar Anggrek', 'harga' => 400000, 'tamu' => 'Maks. 3 tamu', 'unit' => '2 unit', 'deskripsi' => 'Kamar deluxe dengan AC, teras pribadi menghadap kebun, dan sarapan pagi.', 'foto' => 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85'],
-        ['label' => 'FAMILY', 'nama' => 'Homestay Bougenville', 'harga' => 650000, 'tamu' => 'Maks. 5 tamu', 'unit' => '1 unit', 'deskripsi' => 'Unit keluarga dengan dua kamar tidur, ruang tamu, dapur kecil, dan pemandangan kolam.', 'foto' => 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85'],
+        ['nama' => 'Pondok Anggrek', 'harga' => 250000, 'deskripsi' => 'Kamar nyaman dengan kasur queen, kipas angin, dan kamar mandi dalam.', 'foto' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85'],
+        ['nama' => 'Pondok Cempaka', 'harga' => 400000, 'deskripsi' => 'Kamar deluxe dengan AC, teras pribadi menghadap kebun, dan sarapan pagi.', 'foto' => 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85'],
+        ['nama' => 'Pondok Mawar', 'harga' => 650000, 'deskripsi' => 'Unit keluarga dengan dua kamar tidur, ruang tamu, dapur kecil, dan pemandangan kolam.', 'foto' => 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85'],
     ];
 @endphp
 
@@ -112,19 +112,23 @@
             </div>
             <div class="grid gap-5 lg:grid-cols-3">
                 @foreach ($kamar as $item)
+                    @php($roomSlug = \Illuminate\Support\Str::slug($item['nama']))
                     <article data-home-card class="overflow-hidden rounded-2xl bg-white shadow-[0_10px_28px_-20px_rgba(32,60,63,.45)] ring-1 ring-[#e9efec]">
                         <div class="relative">
                             <img src="{{ $item['foto'] }}" alt="{{ $item['nama'] }}" loading="lazy" class="h-[190px] w-full object-cover">
-                            <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-extrabold tracking-[0.12em] text-[#286343]">{{ $item['label'] }}</span>
                             <span class="absolute bottom-4 right-4 rounded-full bg-[#286343] px-3 py-2 text-[10px] font-bold text-white">Rp {{ number_format($item['harga'], 0, ',', '.') }} /malam</span>
                         </div>
                         <div class="p-4">
-                            <div class="flex items-center justify-between gap-2"><h3 class="text-[16px] font-extrabold">{{ $item['nama'] }}</h3><span class="rounded-full bg-[#f1f8f3] px-2.5 py-1 text-[9px] font-semibold text-[#286343]">● Tersedia</span></div>
+                            <div class="flex items-center justify-between gap-2"><h3 class="text-[16px] font-extrabold">{{ $item['nama'] }}</h3><span class="rounded-full px-2.5 py-1 text-[9px] font-semibold {{ ($kamarTersedia[$roomSlug] ?? false) ? 'bg-[#f1f8f3] text-[#286343]' : 'bg-[#fff1f0] text-[#c24138]' }}">{{ ($kamarTersedia[$roomSlug] ?? false) ? 'Tersedia' : 'Sedang terisi' }}</span></div>
                             <p class="mt-2 min-h-[40px] text-[12px] leading-5 text-[#738487]">{{ $item['deskripsi'] }}</p>
-                            <div class="mt-3 flex gap-5 text-[10px] font-medium text-[#5b6b6d]"><span>♙ {{ $item['tamu'] }}</span><span>▱ {{ $item['unit'] }}</span></div>
                             <div class="mt-4 flex items-center justify-between border-t border-[#edf1ef] pt-3">
-                                <span class="text-[10px] leading-4 text-[#738487]">Bayar di tempat<br><strong class="font-medium text-[#203c3f]">Tanpa DP online</strong></span>
-                                <a href="{{ route('pengunjung.reservasi.homestay') }}" class="rounded-full bg-[#16b8c4] px-4 py-2 text-[11px] font-bold text-white transition hover:bg-[#0e9aa7]">Pesan</a>
+                                @if ($kamarTersedia[$roomSlug] ?? false)
+                                    <span></span>
+                                    <a href="{{ route('pengunjung.reservasi.homestay', ['kamar' => $roomSlug]) }}" class="rounded-full bg-[#16b8c4] px-4 py-2 text-[11px] font-bold text-white transition hover:bg-[#0e9aa7]">Pesan</a>
+                                @else
+                                    <span class="text-[10px] font-medium text-[#c24138]">Kamar sedang terisi</span>
+                                    <button type="button" disabled class="cursor-not-allowed rounded-full bg-[#d1d5db] px-4 py-2 text-[11px] font-bold text-white" title="Kamar sedang terisi">Pesan</button>
+                                @endif
                             </div>
                         </div>
                     </article>
@@ -143,10 +147,10 @@
             </div>
             <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-4">
-                    <div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl bg-[#f0fbfc] text-[#0e9aa7]">♧</span><div><h3 class="text-[12px] font-extrabold">Tiket Dewasa</h3><p class="mt-1 text-[10px] text-[#738487]">Berlaku untuk pengunjung usia 13 tahun ke atas.</p></div></div><strong class="shrink-0 text-[14px] text-[#286343]">Rp 20.000</strong>
+                    <div class="flex items-center gap-3"><div><h3 class="text-[12px] font-extrabold">Tiket Dewasa</h3><p class="mt-1 text-[10px] text-[#738487]">Untuk pengunjung usia diatas 5 tahun</p></div></div><strong class="shrink-0 text-[14px] text-[#286343]">Rp 20.000</strong>
                 </div>
                 <div class="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-4">
-                    <div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl bg-[#f0fbfc] text-[#0e9aa7]">♧</span><div><h3 class="text-[12px] font-extrabold">Tiket Anak</h3><p class="mt-1 text-[10px] text-[#738487]">Berlaku untuk anak usia 3–12 tahun.</p></div></div><strong class="shrink-0 text-[14px] text-[#286343]">Rp 15.000</strong>
+                    <div class="flex items-center gap-3"><div><h3 class="text-[12px] font-extrabold">Tiket Anak</h3><p class="mt-1 text-[10px] text-[#738487]">Untuk anak usia maksimal 5 tahun</p></div></div><strong class="shrink-0 text-[14px] text-[#286343]">Rp 15.000</strong>
                 </div>
             </div>
         </div>

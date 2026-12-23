@@ -1,6 +1,6 @@
 @extends('layouts.pengunjung')
 
-@section('title', 'Reservasi Homestay — Wisata Buken')
+@section('title', 'Reservasi Penginapan — Wisata Buken')
 @section('body_bg', 'bg-[#f9fafb]')
 
 @php($footerVariant = 'homestay')
@@ -49,12 +49,9 @@
                             • Tersedia
                         </span>
                     </div>
-                    <a href="#" class="text-[14px] font-medium text-[#16b8c4] hover:underline">
-                        Lihat detail kamar
-                    </a>
                 </div>
 
-                @php($selectedSlug = old('kamar_slug', 'pondok-anggrek'))
+                @php($selectedSlug = old('kamar_slug', $selectedRoomSlug ?? 'pondok-anggrek'))
                 <div class="flex flex-col gap-3" id="room-options-group">
                     @foreach ($homestayOptions as $room)
                         @php($isSelected = $selectedSlug === $room['slug'])
@@ -85,7 +82,7 @@
                                 <img
                                     src="{{ asset($room['gambar']) }}"
                                     alt="{{ $room['nama'] }}"
-                                    class="h-14 w-16 shrink-0 rounded-lg object-cover"
+                                    class="h-14 w-16 shrink-0 rounded-lg object-contain"
                                 >
 
                                 <div class="flex flex-col gap-0.5">
@@ -140,21 +137,9 @@
                     </div>
 
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div class="flex flex-col gap-1.5">
-                            <label for="jumlah_tamu" class="text-[12px] font-semibold leading-4 text-[#374151]">Jumlah tamu</label>
-                            <input
-                                id="jumlah_tamu"
-                                name="jumlah_tamu"
-                                type="number"
-                                min="1"
-                                max="10"
-                                value="{{ old('jumlah_tamu', 2) }}"
-                                required
-                                class="w-full rounded-lg border border-[#d1d5db] bg-white px-[13px] py-[11px] text-[14px] text-[#1f2937] focus:border-[#16b8c4] focus:outline-none"
-                            >
-                        </div>
+                        <input type="hidden" name="jumlah_tamu" value="{{ old('jumlah_tamu', 2) }}">
 
-                        <div class="flex flex-col gap-1.5">
+                        <div class="flex flex-col gap-1.5 sm:col-span-2">
                             <label for="no_hp" class="text-[12px] font-semibold leading-4 text-[#374151]">No. HP</label>
                             <input
                                 id="no_hp"
