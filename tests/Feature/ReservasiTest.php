@@ -147,4 +147,18 @@ class ReservasiTest extends TestCase
             ->assertOk()
             ->assertSee('Indra Wijayanto');
     }
+
+    public function test_reservation_stepper_shows_only_step_numbers(): void
+    {
+        $html = view('components.pengunjung.stepper', ['currentStep' => 2])->render();
+
+        foreach (range(1, 4) as $number) {
+            $this->assertMatchesRegularExpression('/>\s*'.$number.'\s*<\/span>/', $html);
+        }
+
+        $this->assertStringNotContainsString('Pilih', $html);
+        $this->assertStringNotContainsString('Isi Data', $html);
+        $this->assertStringNotContainsString('Bayar di Tempat', $html);
+        $this->assertStringNotContainsString('Selesai', $html);
+    }
 }

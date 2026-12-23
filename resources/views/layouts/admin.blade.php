@@ -106,9 +106,7 @@
         {{-- Sidebar --}}
         <aside id="admin-sidebar" class="hidden w-[228px] shrink-0 flex-col border-r border-[#e5ecec] bg-white lg:flex">
             <div class="flex h-[72px] items-center gap-2.5 px-5">
-                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-[#0e9aa7] text-white">
-                    <x-icon name="leaf" class="size-[18px]" />
-                </span>
+                <img src="{{ asset('images/logo-buken.jpg') }}" alt="Logo Wisata Buken" class="h-10 w-10 shrink-0 rounded-lg object-contain">
                 <div class="min-w-0 leading-tight">
                     <span class="block truncate text-[14px] font-bold text-[#203c3f]">Wisata Buken</span>
                     <span class="block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#738487]">Ruang Kelola</span>
@@ -125,11 +123,6 @@
                         <span>Data reservasi</span>
                     </a>
 
-                    <a href="{{ route('admin.reservasi-tiket.index') }}"
-                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.reservasi-tiket.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
-                        <x-icon name="ticket" class="size-[18px] shrink-0" />
-                        <span>Reservasi cepat</span>
-                    </a>
                 </div>
 
                 <div class="flex flex-col gap-1">
@@ -196,7 +189,6 @@
             <nav id="admin-mobile-nav" class="hidden border-b border-[#e5ecec] bg-white px-4 py-3 lg:hidden" aria-label="Navigasi Admin Mobile">
                 <div class="flex flex-col gap-1 text-[13px]">
                     <a href="{{ route('admin.reservasi.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.reservasi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Data reservasi</a>
-                    <a href="{{ route('admin.reservasi-tiket.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.reservasi-tiket.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Reservasi cepat</a>
                     <a href="{{ route('admin.pekerjaan.karyawan.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.pekerjaan.karyawan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Data karyawan</a>
                     <a href="{{ route('admin.pekerjaan.jadwal.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.pekerjaan.jadwal.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Jadwal shift</a>
                     <form action="{{ route('logout') }}" method="POST" class="mt-1 border-t border-[#e5ecec] pt-1">

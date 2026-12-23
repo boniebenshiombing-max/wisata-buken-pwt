@@ -16,8 +16,8 @@
     <header class="sticky top-0 z-40 border-b border-[#edf1ef] bg-white/95 backdrop-blur">
         <div class="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-5 px-5 sm:px-8">
             <a href="{{ route('beranda') }}" class="flex shrink-0 items-center gap-2.5" aria-label="Wisata Buken, beranda">
-                <span class="grid size-10 place-items-center rounded-xl bg-[#0e9aa7] text-white shadow-sm">
-                    <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="M19.5 4.5c-7.7-.3-12 2.3-12 7.1 0 2.6 1.7 4.2 4.1 4.2 4.7 0 7.9-4.2 7.9-11.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 20c1.7-4.5 5.1-7.7 10.3-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white">
+                    <img src="{{ asset('images/logo-buken.jpg') }}" alt="Logo Wisata Buken" class="size-full object-contain">
                 </span>
                 <span class="leading-tight">
                     <span class="block text-[16px] font-bold tracking-tight">Wisata Buken</span>
@@ -69,8 +69,8 @@
         <div class="mx-auto grid max-w-[1280px] gap-9 px-5 py-12 sm:px-8 md:grid-cols-[1.25fr_.8fr_1fr_.7fr]">
             <div>
                 <a href="{{ route('beranda') }}" class="inline-flex items-center gap-2.5">
-                    <span class="grid size-10 place-items-center rounded-xl border border-white/20 bg-white/10">
-                        <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="M19.5 4.5c-7.7-.3-12 2.3-12 7.1 0 2.6 1.7 4.2 4.1 4.2 4.7 0 7.9-4.2 7.9-11.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 20c1.7-4.5 5.1-7.7 10.3-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-0.5">
+                        <img src="{{ asset('images/logo-buken.jpg') }}" alt="Logo Wisata Buken" class="size-full object-contain">
                     </span>
                     <span><span class="block text-[15px] font-bold">Wisata Buken</span><span class="block text-[8px] uppercase tracking-[0.18em] text-[#d1fae5]/75">Alam · Air · Istirahat</span></span>
                 </a>
@@ -81,7 +81,7 @@
                 <div class="mt-3 flex flex-col gap-2 text-[12px] text-[#d1fae5]/80">
                     <a href="{{ route('beranda') }}" class="hover:text-white">Beranda</a>
                     <a href="#fasilitas" class="hover:text-white">Fasilitas</a>
-                    <a href="{{ route('pengunjung.reservasi.homestay') }}" class="hover:text-white">Reservasi homestay</a>
+                    <a href="{{ route('pengunjung.reservasi.homestay') }}" class="hover:text-white">Reservasi Penginapan</a>
                     <a href="{{ route('pengunjung.reservasi.tiket') }}" class="hover:text-white">Tiket kolam</a>
                 </div>
             </div>

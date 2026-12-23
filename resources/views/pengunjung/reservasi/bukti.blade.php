@@ -19,11 +19,20 @@
                         Bukti Kode Reservasi Wisata Buken
                     </p>
                     <h2 class="mt-1 text-[22px] font-extrabold text-[#203c3f]">
-                        {{ $reservasi->sudah_lunas ? 'Pembayaran Lunas di Tempat' : 'Menunggu Pembayaran di Kasir' }}
+                        @if ($reservasi->status === \App\Models\Reservasi::STATUS_DIBATALKAN)
+                            Reservasi Dibatalkan
+                        @else
+                            {{ $reservasi->sudah_lunas ? 'Pembayaran Lunas di Tempat' : 'Menunggu Pembayaran di Kasir' }}
+                        @endif
                     </h2>
                 </div>
 
-                @if ($reservasi->sudah_lunas)
+                @if ($reservasi->status === \App\Models\Reservasi::STATUS_DIBATALKAN)
+                    <span class="inline-flex items-center gap-2 rounded-full bg-[#f1ced6] px-4 py-1.5 text-[13px] font-bold text-[#e74434]">
+                        <span class="size-2 rounded-full bg-[#e74434]"></span>
+                        Dibatalkan
+                    </span>
+                @elseif ($reservasi->sudah_lunas)
                     <span class="inline-flex items-center gap-2 rounded-full bg-[#ebf5ee] px-4 py-1.5 text-[13px] font-bold text-[#286343]">
                         <span class="size-2 rounded-full bg-[#286343]"></span>
                         Lunas ({{ $reservasi->metode_pembayaran }})
@@ -65,6 +74,18 @@
 
             {{-- Rincian Reservasi & Panduan Pembayaran --}}
             <div class="grid grid-cols-1 gap-6 p-6 md:grid-cols-12">
+                @if (session('pembatalan_sukses'))
+                    <div class="rounded-xl border border-[#286343]/20 bg-[#ebf5ee] px-4 py-3 text-[13px] font-medium text-[#286343] md:col-span-12">
+                        {{ session('pembatalan_sukses') }}
+                    </div>
+                @endif
+
+                @if ($errors->has('pembatalan'))
+                    <div class="rounded-xl border border-[#e74434]/30 bg-[#f1ced6]/40 px-4 py-3 text-[13px] text-[#e74434] md:col-span-12">
+                        {{ $errors->first('pembatalan') }}
+                    </div>
+                @endif
+
                 <div class="flex flex-col gap-4 md:col-span-7">
                     <h3 class="text-[15px] font-bold text-[#111827]">Rincian Reservasi</h3>
 
@@ -103,8 +124,11 @@
 
                 <div class="flex flex-col justify-between gap-4 rounded-xl bg-[#f8faf9] p-5 md:col-span-5">
                     <div class="flex flex-col gap-2.5">
-                        <h3 class="text-[15px] font-bold text-[#203c3f]">Cara Pembayaran di Tempat</h3>
-                        @if ($reservasi->sudah_lunas)
+                        @if ($reservasi->status === \App\Models\Reservasi::STATUS_DIBATALKAN)
+                            <h3 class="text-[15px] font-bold text-[#e74434]">Reservasi ini sudah dibatalkan</h3>
+                            <p class="text-[13px] leading-relaxed text-[#4b5563]">Pembayaran tidak perlu dilakukan. Silakan buat reservasi baru jika masih ingin berkunjung.</p>
+                        @elseif ($reservasi->sudah_lunas)
+                            <h3 class="text-[15px] font-bold text-[#203c3f]">Cara Pembayaran di Tempat</h3>
                             <p class="text-[13px] leading-relaxed text-[#286343]">
                                 Pembayaran telah diterima oleh kasir melalui <strong>{{ $reservasi->metode_pembayaran }}</strong>
                                 @if ($reservasi->dibayar_pada)
@@ -113,6 +137,7 @@
                                 Selamat menikmati kunjungan di Wisata Buken!
                             </p>
                         @else
+                            <h3 class="text-[15px] font-bold text-[#203c3f]">Cara Pembayaran di Tempat</h3>
                             <ol class="list-decimal space-y-1.5 pl-4 text-[13px] leading-relaxed text-[#4b5563]">
                                 <li>Datang langsung ke lokasi <strong>Wisata Buken</strong>.</li>
                                 <li>Sebutkan atau tunjukkan kode <strong>{{ $reservasi->kode_reservasi }}</strong> ke Admin/Kasir.</li>
@@ -122,10 +147,23 @@
                     </div>
 
                     <div class="flex flex-col gap-2 pt-2">
-                        <a href="{{ route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi]) }}"
-                           class="flex w-full items-center justify-center rounded-xl border border-[#16b8c4] bg-white px-4 py-2 text-[13px] font-semibold text-[#0e9aa7] transition hover:bg-[#f0fbfc]">
-                            Muat Ulang Status Pembayaran
-                        </a>
+                        @if ($reservasi->status !== \App\Models\Reservasi::STATUS_DIBATALKAN)
+                            <a href="{{ route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi]) }}"
+                               class="flex w-full items-center justify-center rounded-xl border border-[#16b8c4] bg-white px-4 py-2 text-[13px] font-semibold text-[#0e9aa7] transition hover:bg-[#f0fbfc]">
+                                Muat Ulang Status Pembayaran
+                            </a>
+                        @endif
+
+                        @if ($reservasi->status === \App\Models\Reservasi::STATUS_MENUNGGU && ! $reservasi->sudah_lunas)
+                            <form method="POST" action="{{ route('pengunjung.reservasi.batalkan', ['kode' => $reservasi->kode_reservasi]) }}" onsubmit="return confirm('Batalkan reservasi ini?')">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="w-full cursor-pointer rounded-xl border border-[#e74434] bg-white px-4 py-2 text-[13px] font-semibold text-[#e74434] transition hover:bg-[#fff5f5]">
+                                    Batalkan Pemesanan
+                                </button>
+                            </form>
+                        @endif
+
                         <a href="{{ route('pengunjung.reservasi.homestay') }}"
                            class="flex w-full items-center justify-center rounded-xl bg-[#286343] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#245b3f]">
                             Buat Reservasi Lain

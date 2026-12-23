@@ -15,7 +15,7 @@
             Reservasi
         </h1>
         <p class="max-w-[576px] text-[16px] md:text-[18px] leading-[28px] text-[#ecfdf5]/90">
-            Pesan tiket atau homestay dengan mudah sebelum berkunjung.
+            Pesan penginapan dengan mudah sebelum berkunjung.
         </p>
     </div>
 </section>
