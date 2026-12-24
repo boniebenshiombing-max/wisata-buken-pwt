@@ -1,0 +1,670 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f7f9fa;
+    color: #203c3f;
+}
+
+header {
+    background: #eaf3e8;
+    padding: 24px 32px;
+}
+
+header nav {
+    margin-top: 15px;
+}
+
+header nav a {
+    color: #286343;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main {
+    padding: 30px 32px;
+}
+
+/* Judul halaman */
+main h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #203c3f;
+}
+
+/* Link */
+main a {
+    color: #286343;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Form pencarian dan filter */
+main form {
+    margin: 18px 0;
+}
+
+main input,
+main select {
+    padding: 9px 12px;
+    border: 1px solid #dce5e1;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+}
+
+/* Tombol */
+main button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #16b8c4;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tabel */
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+main table th {
+    background: #eaf3e8;
+    color: #286343;
+    padding: 14px;
+    text-align: left;
+}
+
+main table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #edf0ef;
+}
+
+main table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== DATA KARYAWAN ===== */
+
+.pekerjaan-legacy {
+    font-size: 13px;
+    color: #203c3f;
+}
+
+.pekerjaan-legacy h1 {
+    font-size: 26px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.pekerjaan-legacy p {
+    margin: 8px 0;
+}
+
+/* Form pencarian dan filter */
+.pekerjaan-legacy form:not([style*="display:inline"]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.pekerjaan-legacy input,
+.pekerjaan-legacy select {
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #e1e9e7;
+    border-radius: 8px;
+    background: white;
+    font-size: 13px;
+}
+
+/* Tabel */
+.pekerjaan-legacy table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    font-size: 12px;
+}
+
+.pekerjaan-legacy th {
+    padding: 12px 10px !important;
+    background: #eaf3e8;
+    color: #286343;
+    text-align: left;
+    border: none !important;
+}
+
+.pekerjaan-legacy td {
+    padding: 10px !important;
+    border: none !important;
+    border-bottom: 1px solid #edf0ef !important;
+    vertical-align: middle;
+}
+
+.pekerjaan-legacy tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Kolom aksi */
+.pekerjaan-legacy td:last-child {
+    white-space: nowrap;
+}
+
+.pekerjaan-legacy td:last-child form {
+    display: inline !important;
+    margin: 0;
+}
+
+.pekerjaan-legacy button {
+    padding: 6px 9px !important;
+    border: none !important;
+    border-radius: 7px !important;
+    background: #16b8c4 !important;
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pekerjaan-legacy button:hover {
+    background: #109ca7 !important;
+}
+.pekerjaan-legacy .btn-delete {
+    background: #e74c5c !important;
+    color: white !important;
+}
+
+.pekerjaan-legacy .btn-delete:hover {
+    background: #c0394b !important;
+}
+button.btn-delete {
+    background: #e53945 !important;
+    background-color: #e53945 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+button.btn-delete:hover {
+    background: #c62828 !important;
+    background-color: #c62828 !important;
+}
+.pekerjaan-legacy .action-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.pekerjaan-legacy .btn-action {
+    display: inline-block;
+    padding: 9px 16px;
+    background-color: #16b6b8;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pekerjaan-legacy .btn-action:hover {
+    background-color: #12999b;
+}
+
+
+/* Form tambah dan edit karyawan */
+.pekerjaan-legacy form.employee-form {
+    display: block !important;
+    margin-top: 24px;
+}
+
+.employee-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.employee-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.employee-form .form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344b4d;
+}
+
+.employee-form input:not([type="checkbox"]):not([type="hidden"]),
+.employee-form select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #dce5e4;
+    border-radius: 8px;
+    background: white;
+}
+
+.employee-form .form-field small {
+    font-size: 11px;
+    color: #718184;
+}
+
+.employee-form .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+}
+
+.employee-form .active-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.employee-form button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #16b6b8;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .employee-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-form .form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+
+/* Halaman Kelola Jadwal Shift */
+.pekerjaan-legacy .schedule-actions {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.pekerjaan-legacy .schedule-actions a {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pekerjaan-legacy .schedule-actions .btn-action {
+    background: #16b6b8;
+    color: white;
+}
+
+.pekerjaan-legacy .schedule-actions .btn-secondary {
+    background: #eaf3e8;
+    color: #315b4b;
+}
+
+.pekerjaan-legacy .month-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    margin: 18px 0;
+    background: white;
+    border: 1px solid #e5ece8;
+    border-radius: 9px;
+}
+
+.pekerjaan-legacy .month-navigation a {
+    color: #168f91;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.pekerjaan-legacy .month-navigation strong {
+    color: #263f3e;
+}
+
+.pekerjaan-legacy form.schedule-filter {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+    padding: 16px;
+    margin: 16px 0 24px;
+    background: white;
+    border: 1px solid #e5ece8;
+    border-radius: 9px;
+}
+
+.pekerjaan-legacy .schedule-filter div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pekerjaan-legacy .schedule-filter label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pekerjaan-legacy .schedule-filter input,
+.pekerjaan-legacy .schedule-filter select {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #dce5e4;
+    border-radius: 6px;
+}
+
+.pekerjaan-legacy .schedule-filter button {
+    padding: 9px 15px;
+    background: #16b6b8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+    .pekerjaan-legacy form.schedule-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+
+/* Tabel Kelola Jadwal */
+.pekerjaan-legacy .schedule-date {
+    margin: 22px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #315b4b;
+}
+
+.pekerjaan-legacy table.schedule-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    font-size: 12px;
+}
+
+.pekerjaan-legacy .schedule-table th {
+    background: #eaf3e8;
+    color: #315b4b;
+    padding: 13px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pekerjaan-legacy .schedule-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0ee;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(1) {
+    width: 20%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(2) {
+    width: 9%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(3) {
+    width: 17%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(4) {
+    width: 21%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(5) {
+    width: 17%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(6) {
+    width: 16%;
+}
+
+.pekerjaan-legacy .schedule-table td:last-child {
+    white-space: nowrap;
+}
+
+.pekerjaan-legacy .schedule-table tr:last-child td {
+    border-bottom: none;
+}
+
+.pekerjaan-legacy table.schedule-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.pekerjaan-legacy .schedule-table .schedule-date-row th {
+    background: #f7f9fa;
+    color: #315b4b;
+    text-align: left;
+    padding: 14px 10px 8px;
+    border: none;
+}
+
+.pekerjaan-legacy .schedule-table th:not(.schedule-date-row th) {
+    background: #eaf3e8;
+}
+.pekerjaan-legacy table.schedule-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.pekerjaan-legacy .schedule-table thead th {
+    background: #eaf3e8;
+    color: #315b4b;
+    text-align: left;
+    padding: 13px 10px;
+}
+
+.pekerjaan-legacy .schedule-table .schedule-date-row td {
+    background: #f7f9fa;
+    color: #315b4b;
+    font-weight: 700;
+    padding: 12px 10px 7px;
+    border: none;
+}
+
+.pekerjaan-legacy .schedule-table tbody td:not(.schedule-date-row td) {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.employee-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.employee-detail-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-edit-employee {
+    background: #16b6b8;
+    color: white !important;
+}
+
+.btn-edit-employee:hover {
+    background: #12999b;
+}
+
+.btn-add-schedule {
+    background: white;
+    color: #168f91 !important;
+    border: 1px solid #16b6b8;
+}
+
+.btn-add-schedule:hover {
+    background: #eaf7f6;
+}
+
+
+/* Form Tambah dan Ubah Jadwal */
+.pekerjaan-legacy .schedule-form-page {
+    max-width: 850px;
+}
+
+.pekerjaan-legacy .schedule-back {
+    margin: 8px 0 22px;
+}
+
+.pekerjaan-legacy .schedule-back a {
+    color: #315b4b;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.pekerjaan-legacy form.schedule-form-card {
+    display: block !important;
+    padding: 26px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e5ece8;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 60, 50, 0.04);
+}
+
+.pekerjaan-legacy .schedule-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+}
+
+.pekerjaan-legacy .schedule-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pekerjaan-legacy .schedule-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #315b4b;
+}
+
+.pekerjaan-legacy .schedule-field input,
+.pekerjaan-legacy .schedule-field select,
+.pekerjaan-legacy .schedule-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #dce5e4;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344b4d;
+    font: inherit;
+    font-size: 13px;
+}
+
+.pekerjaan-legacy .schedule-field input:focus,
+.pekerjaan-legacy .schedule-field select:focus,
+.pekerjaan-legacy .schedule-field textarea:focus {
+    outline: none;
+    border-color: #16b6b8;
+    box-shadow: 0 0 0 3px rgba(22, 182, 184, 0.12);
+}
+
+.pekerjaan-legacy .schedule-field small {
+    color: #7b8988;
+    font-size: 11px;
+}
+
+.pekerjaan-legacy .schedule-notes {
+    grid-column: 1 / -1;
+}
+
+.pekerjaan-legacy .schedule-field textarea {
+    resize: vertical;
+}
+
+.pekerjaan-legacy .schedule-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0ee;
+}
+
+.pekerjaan-legacy .schedule-form-footer button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #16b6b8;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pekerjaan-legacy .schedule-form-footer button:hover {
+    background: #12999b;
+}
+
+@media (max-width: 650px) {
+    .pekerjaan-legacy .schedule-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pekerjaan-legacy .schedule-notes {
+        grid-column: auto;
+    }
+
+    .pekerjaan-legacy form.schedule-form-card {
+        padding: 18px;
+    }
+}
+.pekerjaan-legacy .schedule-field select {
+    height: 44px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    overflow: visible;
+}

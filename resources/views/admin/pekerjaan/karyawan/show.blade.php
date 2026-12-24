@@ -45,9 +45,17 @@
     </table>
 
     <p>
-        <a href="{{ route('admin.pekerjaan.karyawan.edit', $employee) }}">Ubah data</a> |
-        <a href="{{ route('admin.pekerjaan.jadwal.create') }}">Tambah jadwal</a>
-    </p>
+        <div class="employee-detail-actions">
+    <a href="{{ route('admin.pekerjaan.karyawan.edit', $employee) }}"
+       class="btn-edit-employee">
+        <span>✎</span> Ubah Data Karyawan
+    </a>
+
+    <a href="{{ route('admin.pekerjaan.jadwal.create', ['karyawan' => $employee->id]) }}"
+       class="btn-add-schedule">
+        <span>＋</span> Tambah Jadwal
+    </a>
+    </div>
 
     <h2>14 jadwal terakhir</h2>
     @if ($schedules->isEmpty())

@@ -74,7 +74,11 @@
                                   onsubmit="return confirm('Hapus akun {{ $employee->name }}? Jadwalnya ikut terhapus.')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit">Hapus</button>
+                               <button type="submit"
+                                class="btn-delete"
+                                style="background: #e53945 !important; color: white !important;">
+                                Hapus
+                                </button>
                             </form>
                         </td>
                     </tr>
