@@ -505,3 +505,42 @@ button.btn-delete:hover {
     padding: 12px 10px;
     border-bottom: 1px solid #edf0ee;
 }
+
+.employee-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.employee-detail-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-edit-employee {
+    background: #16b6b8;
+    color: white !important;
+}
+
+.btn-edit-employee:hover {
+    background: #12999b;
+}
+
+.btn-add-schedule {
+    background: white;
+    color: #168f91 !important;
+    border: 1px solid #16b6b8;
+}
+
+.btn-add-schedule:hover {
+    background: #eaf7f6;
+}
