@@ -1,13 +1,14 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Pengunjung\ReservasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $user = auth()->user();
 
     if (! $user) {
-        return redirect()->route('login');
+        return app(ReservasiController::class)->beranda();
     }
 
     if ($user->isPekerja()) {
@@ -15,10 +16,10 @@ Route::get('/', function () {
     }
 
     if ($user->isAdmin()) {
-        return redirect()->route('admin.pekerjaan.karyawan.index');
+        return redirect()->route('admin.reservasi.index');
     }
 
-    return view('welcome');
+    return app(ReservasiController::class)->beranda();
 })->name('home');
 
 Route::middleware('guest')->group(function () {
@@ -33,3 +34,5 @@ Route::post('/keluar', [AuthController::class, 'logout'])
     ->name('logout');
 
 require __DIR__.'/modules/pekerja.php';
+require __DIR__.'/modules/pengunjung.php';
+require __DIR__.'/modules/reservasi.php';
