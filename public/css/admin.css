@@ -301,3 +301,207 @@ button.btn-delete:hover {
         gap: 16px;
     }
 }
+
+
+/* Halaman Kelola Jadwal Shift */
+.pekerjaan-legacy .schedule-actions {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.pekerjaan-legacy .schedule-actions a {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pekerjaan-legacy .schedule-actions .btn-action {
+    background: #16b6b8;
+    color: white;
+}
+
+.pekerjaan-legacy .schedule-actions .btn-secondary {
+    background: #eaf3e8;
+    color: #315b4b;
+}
+
+.pekerjaan-legacy .month-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    margin: 18px 0;
+    background: white;
+    border: 1px solid #e5ece8;
+    border-radius: 9px;
+}
+
+.pekerjaan-legacy .month-navigation a {
+    color: #168f91;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.pekerjaan-legacy .month-navigation strong {
+    color: #263f3e;
+}
+
+.pekerjaan-legacy form.schedule-filter {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+    padding: 16px;
+    margin: 16px 0 24px;
+    background: white;
+    border: 1px solid #e5ece8;
+    border-radius: 9px;
+}
+
+.pekerjaan-legacy .schedule-filter div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pekerjaan-legacy .schedule-filter label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pekerjaan-legacy .schedule-filter input,
+.pekerjaan-legacy .schedule-filter select {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #dce5e4;
+    border-radius: 6px;
+}
+
+.pekerjaan-legacy .schedule-filter button {
+    padding: 9px 15px;
+    background: #16b6b8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+    .pekerjaan-legacy form.schedule-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+
+/* Tabel Kelola Jadwal */
+.pekerjaan-legacy .schedule-date {
+    margin: 22px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #315b4b;
+}
+
+.pekerjaan-legacy table.schedule-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    font-size: 12px;
+}
+
+.pekerjaan-legacy .schedule-table th {
+    background: #eaf3e8;
+    color: #315b4b;
+    padding: 13px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pekerjaan-legacy .schedule-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0ee;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(1) {
+    width: 20%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(2) {
+    width: 9%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(3) {
+    width: 17%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(4) {
+    width: 21%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(5) {
+    width: 17%;
+}
+
+.pekerjaan-legacy .schedule-table th:nth-child(6) {
+    width: 16%;
+}
+
+.pekerjaan-legacy .schedule-table td:last-child {
+    white-space: nowrap;
+}
+
+.pekerjaan-legacy .schedule-table tr:last-child td {
+    border-bottom: none;
+}
+
+.pekerjaan-legacy table.schedule-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.pekerjaan-legacy .schedule-table .schedule-date-row th {
+    background: #f7f9fa;
+    color: #315b4b;
+    text-align: left;
+    padding: 14px 10px 8px;
+    border: none;
+}
+
+.pekerjaan-legacy .schedule-table th:not(.schedule-date-row th) {
+    background: #eaf3e8;
+}
+.pekerjaan-legacy table.schedule-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.pekerjaan-legacy .schedule-table thead th {
+    background: #eaf3e8;
+    color: #315b4b;
+    text-align: left;
+    padding: 13px 10px;
+}
+
+.pekerjaan-legacy .schedule-table .schedule-date-row td {
+    background: #f7f9fa;
+    color: #315b4b;
+    font-weight: 700;
+    padding: 12px 10px 7px;
+    border: none;
+}
+
+.pekerjaan-legacy .schedule-table tbody td:not(.schedule-date-row td) {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0ee;
+}

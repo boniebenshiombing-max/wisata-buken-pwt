@@ -41,44 +41,63 @@
         <a href="{{ route('admin.pekerjaan.jadwal.index') }}">Reset</a>
     </form>
 
-    @if ($schedules->isEmpty())
-        <p>Belum ada jadwal di bulan ini.</p>
-    @else
-        @foreach ($schedules as $date => $items)
-            <h2>{{ \Illuminate\Support\Carbon::parse($date)->format('d M Y') }}</h2>
-            <table border="1" cellpadding="6" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Karyawan</th>
-                        <th>Shift</th>
-                        <th>Jam</th>
-                        <th>Area</th>
-                        <th>Catatan</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($items as $schedule)
-                        <tr>
-                            <td>{{ $schedule->user?->name ?? '-' }}</td>
-                            <td>{{ $schedule->shiftLabel() }}</td>
-                            <td>{{ $schedule->timeRange() }}</td>
-                            <td>{{ $schedule->area ?: '-' }}</td>
-                            <td>{{ $schedule->notes ?: '-' }}</td>
-                            <td>
-                                <a href="{{ route('admin.pekerjaan.jadwal.edit', $schedule) }}">Ubah</a> |
+    
 
-                                <form action="{{ route('admin.pekerjaan.jadwal.destroy', $schedule) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('Hapus jadwal {{ $schedule->user?->name }} tanggal {{ $schedule->date->format('d M Y') }}?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+@if ($schedules->isEmpty())
+    <p>Belum ada jadwal di bulan ini.</p>
+@else
+    <table class="schedule-table">
+        <colgroup>
+            <col style="width: 20%">
+            <col style="width: 10%">
+            <col style="width: 16%">
+            <col style="width: 20%">
+            <col style="width: 18%">
+            <col style="width: 16%">
+        </colgroup>
+
+        <thead>
+            <tr>
+                <th>Karyawan</th>
+                <th>Shift</th>
+                <th>Jam</th>
+                <th>Area</th>
+                <th>Catatan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        @foreach ($schedules as $date => $items)
+            <tbody>
+                <tr class="schedule-date-row">
+                    <td colspan="6">
+                        {{ \Illuminate\Support\Carbon::parse($date)->format('d M Y') }}
+                    </td>
+                </tr>
+
+                @foreach ($items as $schedule)
+                    <tr>
+                        <td>{{ $schedule->user?->name ?? '-' }}</td>
+                        <td>{{ $schedule->shiftLabel() }}</td>
+                        <td>{{ $schedule->timeRange() }}</td>
+                        <td>{{ $schedule->area ?: '-' }}</td>
+                        <td>{{ $schedule->notes ?: '-' }}</td>
+                        <td>
+                            <a href="{{ route('admin.pekerjaan.jadwal.edit', $schedule) }}">Ubah</a>
+
+                            <form action="{{ route('admin.pekerjaan.jadwal.destroy', $schedule) }}"
+                                  method="POST"
+                                  style="display:inline"
+                                  onsubmit="return confirm('Hapus jadwal {{ $schedule->user?->name }} tanggal {{ $schedule->date->format('d M Y') }}?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
         @endforeach
-    @endif
+    </table>
+@endif
 @endsection
