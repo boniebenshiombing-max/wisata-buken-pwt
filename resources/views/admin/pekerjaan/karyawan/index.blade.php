@@ -5,11 +5,15 @@
 @section('content')
     <h1>Data Karyawan</h1>
 
-    <p>
-        <a href="{{ route('admin.pekerjaan.karyawan.create') }}">+ Tambah pekerja</a>
-        |
-        <a href="{{ route('admin.pekerjaan.jadwal.index') }}">Kelola jadwal shift</a>
-    </p>
+    <div class="action-buttons">
+    <a href="{{ route('admin.pekerjaan.karyawan.create') }}" class="btn-action">
+        + Tambah Pekerja
+    </a>
+
+    <a href="{{ route('admin.pekerjaan.jadwal.index') }}" class="btn-action">
+        Kelola Jadwal Shift
+    </a>
+    </div>
 
     <form action="{{ route('admin.pekerjaan.karyawan.index') }}" method="GET">
         <label for="q">Cari</label>

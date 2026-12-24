@@ -1,0 +1,226 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f7f9fa;
+    color: #203c3f;
+}
+
+header {
+    background: #eaf3e8;
+    padding: 24px 32px;
+}
+
+header nav {
+    margin-top: 15px;
+}
+
+header nav a {
+    color: #286343;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main {
+    padding: 30px 32px;
+}
+
+/* Judul halaman */
+main h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #203c3f;
+}
+
+/* Link */
+main a {
+    color: #286343;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Form pencarian dan filter */
+main form {
+    margin: 18px 0;
+}
+
+main input,
+main select {
+    padding: 9px 12px;
+    border: 1px solid #dce5e1;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+}
+
+/* Tombol */
+main button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #16b8c4;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tabel */
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+main table th {
+    background: #eaf3e8;
+    color: #286343;
+    padding: 14px;
+    text-align: left;
+}
+
+main table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #edf0ef;
+}
+
+main table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== DATA KARYAWAN ===== */
+
+.pekerjaan-legacy {
+    font-size: 13px;
+    color: #203c3f;
+}
+
+.pekerjaan-legacy h1 {
+    font-size: 26px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.pekerjaan-legacy p {
+    margin: 8px 0;
+}
+
+/* Form pencarian dan filter */
+.pekerjaan-legacy form:not([style*="display:inline"]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.pekerjaan-legacy input,
+.pekerjaan-legacy select {
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #e1e9e7;
+    border-radius: 8px;
+    background: white;
+    font-size: 13px;
+}
+
+/* Tabel */
+.pekerjaan-legacy table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    font-size: 12px;
+}
+
+.pekerjaan-legacy th {
+    padding: 12px 10px !important;
+    background: #eaf3e8;
+    color: #286343;
+    text-align: left;
+    border: none !important;
+}
+
+.pekerjaan-legacy td {
+    padding: 10px !important;
+    border: none !important;
+    border-bottom: 1px solid #edf0ef !important;
+    vertical-align: middle;
+}
+
+.pekerjaan-legacy tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Kolom aksi */
+.pekerjaan-legacy td:last-child {
+    white-space: nowrap;
+}
+
+.pekerjaan-legacy td:last-child form {
+    display: inline !important;
+    margin: 0;
+}
+
+.pekerjaan-legacy button {
+    padding: 6px 9px !important;
+    border: none !important;
+    border-radius: 7px !important;
+    background: #16b8c4 !important;
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pekerjaan-legacy button:hover {
+    background: #109ca7 !important;
+}
+.pekerjaan-legacy .btn-delete {
+    background: #e74c5c !important;
+    color: white !important;
+}
+
+.pekerjaan-legacy .btn-delete:hover {
+    background: #c0394b !important;
+}
+button.btn-delete {
+    background: #e53945 !important;
+    background-color: #e53945 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+button.btn-delete:hover {
+    background: #c62828 !important;
+    background-color: #c62828 !important;
+}
+.pekerjaan-legacy .action-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.pekerjaan-legacy .btn-action {
+    display: inline-block;
+    padding: 9px 16px;
+    background-color: #16b6b8;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pekerjaan-legacy .btn-action:hover {
+    background-color: #12999b;
+}

@@ -5,96 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel Admin — Wisata Buken')</title>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
-    @if (request()->routeIs('admin.pekerjaan.*'))
-        <style>
-            .pekerjaan-legacy h1 {
-                font-size: 26px;
-                font-weight: 700;
-                line-height: 1.25;
-                margin: 0 0 8px;
-                color: #111827;
-            }
-            .pekerjaan-legacy h2 {
-                font-size: 16px;
-                font-weight: 700;
-                line-height: 1.35;
-                margin: 12px 0 4px;
-                color: #111827;
-            }
-            .pekerjaan-legacy p {
-                margin: 6px 0;
-                font-size: 13px;
-                line-height: 1.45;
-            }
-            .pekerjaan-legacy form:not([style*="display:inline"]) {
-                margin: 8px 0;
-                font-size: 13px;
-            }
-            .pekerjaan-legacy table[border="1"] {
-                border-collapse: collapse;
-                border: 1px solid #525252;
-                background-color: #ffffff;
-                font-size: 13px;
-                margin: 6px 0 12px;
-            }
-            .pekerjaan-legacy table[border="1"] th,
-            .pekerjaan-legacy table[border="1"] td {
-                border: 1px solid #525252;
-                padding: 3px 6px;
-                vertical-align: middle;
-                line-height: 1.35;
-            }
-            .pekerjaan-legacy table[border="1"] thead th {
-                font-weight: 700;
-                text-align: center;
-                color: #111827;
-            }
-            .pekerjaan-legacy table[border="1"] tbody th {
-                font-weight: 700;
-                text-align: left;
-                color: #111827;
-            }
-            .pekerjaan-legacy input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-            .pekerjaan-legacy select,
-            .pekerjaan-legacy textarea {
-                border: 1px solid #767676;
-                border-radius: 2px;
-                background-color: #ffffff;
-                padding: 2px 5px;
-                font-size: 13px;
-                line-height: 1.3;
-                color: #111827;
-                appearance: auto;
-            }
-            .pekerjaan-legacy input[type="checkbox"],
-            .pekerjaan-legacy input[type="radio"] {
-                appearance: auto;
-            }
-            .pekerjaan-legacy button:not(nav *) {
-                border: 1px solid #767676;
-                border-radius: 2px;
-                background-color: #efefef;
-                padding: 1px 6px;
-                font-size: 13px;
-                line-height: 1.3;
-                color: #111827;
-                cursor: pointer;
-            }
-            .pekerjaan-legacy button:not(nav *):hover {
-                background-color: #e5e5e5;
-            }
-            .pekerjaan-legacy small {
-                font-size: 12px;
-                color: #555555;
-            }
-        </style>
-    @endif
+
 </head>
 <body class="admin-shell min-h-screen bg-[#f7faf9] font-sans text-[#203c3f] antialiased">
     @php
