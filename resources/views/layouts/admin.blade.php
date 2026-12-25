@@ -5,95 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel Admin — Wisata Buken')</title>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @endif
-    @if (request()->routeIs('admin.pekerjaan.*'))
-        <style>
-            .pekerjaan-legacy h1 {
-                font-size: 26px;
-                font-weight: 700;
-                line-height: 1.25;
-                margin: 0 0 8px;
-                color: #111827;
-            }
-            .pekerjaan-legacy h2 {
-                font-size: 16px;
-                font-weight: 700;
-                line-height: 1.35;
-                margin: 12px 0 4px;
-                color: #111827;
-            }
-            .pekerjaan-legacy p {
-                margin: 6px 0;
-                font-size: 13px;
-                line-height: 1.45;
-            }
-            .pekerjaan-legacy form:not([style*="display:inline"]) {
-                margin: 8px 0;
-                font-size: 13px;
-            }
-            .pekerjaan-legacy table[border="1"] {
-                border-collapse: collapse;
-                border: 1px solid #525252;
-                background-color: #ffffff;
-                font-size: 13px;
-                margin: 6px 0 12px;
-            }
-            .pekerjaan-legacy table[border="1"] th,
-            .pekerjaan-legacy table[border="1"] td {
-                border: 1px solid #525252;
-                padding: 3px 6px;
-                vertical-align: middle;
-                line-height: 1.35;
-            }
-            .pekerjaan-legacy table[border="1"] thead th {
-                font-weight: 700;
-                text-align: center;
-                color: #111827;
-            }
-            .pekerjaan-legacy table[border="1"] tbody th {
-                font-weight: 700;
-                text-align: left;
-                color: #111827;
-            }
-            .pekerjaan-legacy input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-            .pekerjaan-legacy select,
-            .pekerjaan-legacy textarea {
-                border: 1px solid #767676;
-                border-radius: 2px;
-                background-color: #ffffff;
-                padding: 2px 5px;
-                font-size: 13px;
-                line-height: 1.3;
-                color: #111827;
-                appearance: auto;
-            }
-            .pekerjaan-legacy input[type="checkbox"],
-            .pekerjaan-legacy input[type="radio"] {
-                appearance: auto;
-            }
-            .pekerjaan-legacy button:not(nav *) {
-                border: 1px solid #767676;
-                border-radius: 2px;
-                background-color: #efefef;
-                padding: 1px 6px;
-                font-size: 13px;
-                line-height: 1.3;
-                color: #111827;
-                cursor: pointer;
-            }
-            .pekerjaan-legacy button:not(nav *):hover {
-                background-color: #e5e5e5;
-            }
-            .pekerjaan-legacy small {
-                font-size: 12px;
-                color: #555555;
-            }
-        </style>
     @endif
 </head>
 <body class="admin-shell min-h-screen bg-[#f7faf9] font-sans text-[#203c3f] antialiased">
@@ -122,7 +39,6 @@
                         <x-icon name="calendar" class="size-[18px] shrink-0" />
                         <span>Data reservasi</span>
                     </a>
-
                 </div>
 
                 <div class="flex flex-col gap-1">
@@ -138,6 +54,28 @@
                        class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.pekerjaan.jadwal.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
                         <x-icon name="clock" class="size-[18px] shrink-0" />
                         <span>Jadwal shift</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#98a7a9]">Keuangan</p>
+
+                    <a href="{{ route('admin.keuangan.laporan.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.keuangan.laporan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="chart" class="size-[18px] shrink-0" />
+                        <span>Laporan</span>
+                    </a>
+
+                    <a href="{{ route('admin.keuangan.transaksi.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.keuangan.transaksi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="ticket" class="size-[18px] shrink-0" />
+                        <span>Transaksi tiket</span>
+                    </a>
+
+                    <a href="{{ route('admin.keuangan.pengeluaran.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.keuangan.pengeluaran.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="wallet" class="size-[18px] shrink-0" />
+                        <span>Pengeluaran</span>
                     </a>
                 </div>
             </nav>
@@ -191,6 +129,12 @@
                     <a href="{{ route('admin.reservasi.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.reservasi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Data reservasi</a>
                     <a href="{{ route('admin.pekerjaan.karyawan.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.pekerjaan.karyawan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Data karyawan</a>
                     <a href="{{ route('admin.pekerjaan.jadwal.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.pekerjaan.jadwal.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Jadwal shift</a>
+                    <div class="my-1 border-t border-[#e5ecec] pt-1">
+                        <p class="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#98a7a9]">Keuangan</p>
+                        <a href="{{ route('admin.keuangan.laporan.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.laporan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Laporan</a>
+                        <a href="{{ route('admin.keuangan.transaksi.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.transaksi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Transaksi tiket</a>
+                        <a href="{{ route('admin.keuangan.pengeluaran.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.pengeluaran.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Pengeluaran</a>
+                    </div>
                     <form action="{{ route('logout') }}" method="POST" class="mt-1 border-t border-[#e5ecec] pt-1">
                         @csrf
                         <button type="submit" class="w-full rounded-lg px-3 py-2 text-left font-medium text-[#e11d48]">Keluar</button>
