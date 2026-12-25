@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureRole
@@ -15,15 +16,30 @@ class EnsureRole
     {
         $user = $request->user();
 
-        if (! $user || ! in_array($user->role, $roles, true)) {
-            abort(403, 'Kamu tidak punya akses ke halaman ini.');
+        if (! $user) {
+            $loginRoute = Route::has('login') ? 'login' : (Route::has('masuk') ? 'masuk' : null);
+
+            return $loginRoute
+                ? redirect()->guest(route($loginRoute))
+                : abort(401, 'Silakan masuk terlebih dahulu.');
         }
 
-        if (! $user->is_active) {
-            auth()->logout();
+        if ($user->is_active === false || (int) $user->is_active === 0) {
+            auth()->guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
-            return redirect()->route('login')
-                ->withErrors(['email' => 'Akun ini sedang dinonaktifkan. Hubungi admin.']);
+            $loginRoute = Route::has('login') ? 'login' : (Route::has('masuk') ? 'masuk' : null);
+
+            $message = 'Akun ini sedang dinonaktifkan. Hubungi admin.';
+
+            return $loginRoute
+                ? redirect()->route($loginRoute)->withErrors(['email' => $message])
+                : abort(403, $message);
+        }
+
+        if ($roles !== [] && ! in_array($user->role, $roles, true)) {
+            abort(403, 'Kamu tidak punya akses ke halaman ini.');
         }
 
         return $next($request);

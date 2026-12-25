@@ -12,7 +12,6 @@
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
-
 </head>
 <body class="admin-shell min-h-screen bg-[#f7faf9] font-sans text-[#203c3f] antialiased">
     @php
@@ -40,7 +39,6 @@
                         <x-icon name="calendar" class="size-[18px] shrink-0" />
                         <span>Data reservasi</span>
                     </a>
-
                 </div>
 
                 <div class="flex flex-col gap-1">
@@ -56,6 +54,28 @@
                        class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.pekerjaan.jadwal.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
                         <x-icon name="clock" class="size-[18px] shrink-0" />
                         <span>Jadwal shift</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#98a7a9]">Keuangan</p>
+
+                    <a href="{{ route('admin.keuangan.laporan.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.keuangan.laporan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="chart" class="size-[18px] shrink-0" />
+                        <span>Laporan</span>
+                    </a>
+
+                    <a href="{{ route('admin.keuangan.transaksi.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.keuangan.transaksi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="ticket" class="size-[18px] shrink-0" />
+                        <span>Transaksi tiket</span>
+                    </a>
+
+                    <a href="{{ route('admin.keuangan.pengeluaran.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.keuangan.pengeluaran.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="wallet" class="size-[18px] shrink-0" />
+                        <span>Pengeluaran</span>
                     </a>
                 </div>
             </nav>
@@ -109,6 +129,12 @@
                     <a href="{{ route('admin.reservasi.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.reservasi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Data reservasi</a>
                     <a href="{{ route('admin.pekerjaan.karyawan.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.pekerjaan.karyawan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Data karyawan</a>
                     <a href="{{ route('admin.pekerjaan.jadwal.index') }}" class="rounded-lg px-3 py-2 {{ request()->routeIs('admin.pekerjaan.jadwal.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Jadwal shift</a>
+                    <div class="my-1 border-t border-[#e5ecec] pt-1">
+                        <p class="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#98a7a9]">Keuangan</p>
+                        <a href="{{ route('admin.keuangan.laporan.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.laporan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Laporan</a>
+                        <a href="{{ route('admin.keuangan.transaksi.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.transaksi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Transaksi tiket</a>
+                        <a href="{{ route('admin.keuangan.pengeluaran.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.pengeluaran.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Pengeluaran</a>
+                    </div>
                     <form action="{{ route('logout') }}" method="POST" class="mt-1 border-t border-[#e5ecec] pt-1">
                         @csrf
                         <button type="submit" class="w-full rounded-lg px-3 py-2 text-left font-medium text-[#e11d48]">Keluar</button>

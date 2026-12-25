@@ -31,8 +31,13 @@
                     <select id="ticket_type_id" name="ticket_type_id" class="input" required>
                         <option value="">Pilih tiket…</option>
                         @foreach ($ticketTypes as $type)
-                            <option value="{{ $type->id }}" data-price="{{ $type->price }}" @selected((int) old('ticket_type_id', $transaction->ticket_type_id) === $type->id)>
-                                {{ $type->name }} — {{ $type->priceLabel() }}
+                            @php
+                                $priceLabel = method_exists($type, 'priceLabel')
+                                    ? $type->priceLabel()
+                                    : 'Rp '.number_format((int) $type->price, 0, ',', '.');
+                            @endphp
+                            <option value="{{ $type->id }}" data-price="{{ $type->price }}" @selected((int) old('ticket_type_id', $transaction->ticket_type_id) === (int) $type->id)>
+                                {{ $type->name }} — {{ $priceLabel }}
                             </option>
                         @endforeach
                     </select>
@@ -75,7 +80,7 @@
 
             <div class="card">
                 <p class="text-xs text-slate-500">Dicatat oleh</p>
-                <p class="mt-1 text-sm font-bold text-slate-800">{{ auth()->user()->name }}</p>
+                <p class="mt-1 text-sm font-bold text-slate-800">{{ optional(auth()->user())->name ?? 'Kasir' }}</p>
                 <p class="text-xs text-slate-500">Kasir · {{ now()->translatedFormat('d F Y') }}</p>
             </div>
 
