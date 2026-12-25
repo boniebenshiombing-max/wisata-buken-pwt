@@ -36,3 +36,4 @@ Route::post('/keluar', [AuthController::class, 'logout'])
 require __DIR__.'/modules/pekerja.php';
 require __DIR__.'/modules/pengunjung.php';
 require __DIR__.'/modules/reservasi.php';
+require __DIR__.'/modules/keuangan.php';
