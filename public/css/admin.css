@@ -668,3 +668,11 @@ button.btn-delete:hover {
     box-sizing: border-box;
     overflow: visible;
 }
+/* Samakan warna sidebar dan header admin */
+.admin-shell #admin-sidebar {
+    background-color: #ffffff !important;
+}
+
+.admin-shell header {
+    background-color: #ffffff !important;
+}

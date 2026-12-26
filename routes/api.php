@@ -5,6 +5,7 @@ use App\Models\Reservasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Controllers\Api\PekerjaController;
 
 Route::prefix('v1')->group(function () {
     Route::get('/pengunjung', function () {
@@ -12,6 +13,11 @@ Route::prefix('v1')->group(function () {
             'success' => true,
             'message' => 'API Pengunjung berhasil diakses.',
         ]);
+    });
+    Route::middleware(['auth:sanctum', 'role:admin'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::apiResource('pekerja', PekerjaController::class);
     });
     Route::get('/reservasi/homestay', function () {
         return response()->json([
