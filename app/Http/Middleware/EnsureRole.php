@@ -9,14 +9,15 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureRole
 {
-    /**
-     * Batasi akses halaman berdasarkan role user yang sedang login.
-     */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
 
         if (! $user) {
+            if ($request->expectsJson()) {
+                abort(401, 'Silakan masuk terlebih dahulu.');
+            }
+
             $loginRoute = Route::has('login') ? 'login' : (Route::has('masuk') ? 'masuk' : null);
 
             return $loginRoute
@@ -24,7 +25,11 @@ class EnsureRole
                 : abort(401, 'Silakan masuk terlebih dahulu.');
         }
 
-        if ($user->is_active === false || (int) $user->is_active === 0) {
+        if (! $user->is_active) {
+            if ($request->expectsJson()) {
+                abort(403, 'Akun ini sedang dinonaktifkan. Hubungi admin.');
+            }
+
             auth()->guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
