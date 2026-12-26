@@ -10,6 +10,35 @@
 @endsection
 
 @section('content')
+    <style>
+        .laporan-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        @media (min-width: 1024px) {
+            .laporan-split {
+                grid-template-columns: 240px minmax(0, 1fr);
+            }
+        }
+        .laporan-split .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        @media (min-width: 1024px) {
+            .laporan-split .table-wrap {
+                overflow-x: visible;
+            }
+        }
+        .laporan-split .table {
+            width: 100%;
+            min-width: 0;
+            table-layout: auto;
+        }
+    </style>
+
     <form action="{{ route('admin.keuangan.laporan.index') }}" method="GET" class="mb-4 flex flex-wrap items-end gap-2 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-100">
         <div>
             <label for="bulan" class="label">Bulan laporan</label>
@@ -37,8 +66,8 @@
         </div>
     </div>
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-3">
-        <section class="card lg:col-span-1">
+    <div class="laporan-split mt-6">
+        <section class="card min-w-0">
             <h2 class="text-sm font-bold text-slate-900">Per sumber</h2>
             <div class="mt-3 space-y-3">
                 @forelse ($bySource as $source => $values)
@@ -57,7 +86,7 @@
             </div>
         </section>
 
-        <section class="lg:col-span-2">
+        <section class="min-w-0">
             <div class="mb-3 flex items-center justify-between">
                 <h2 class="text-sm font-bold text-slate-900">Rincian transaksi</h2>
                 <span class="text-xs text-slate-500">{{ $entries->count() }} baris</span>
@@ -66,18 +95,18 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>Tanggal</th>
-                            <th>Jenis</th>
+                            <th class="whitespace-nowrap">Tanggal</th>
+                            <th class="whitespace-nowrap">Jenis</th>
                             <th>Sumber</th>
                             <th>Keterangan</th>
-                            <th>Nominal</th>
+                            <th class="whitespace-nowrap text-right">Nominal</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($entries as $entry)
-                            <tr>
+                            <tr class="align-top">
                                 <td class="whitespace-nowrap text-xs text-slate-500">{{ $entry->date->format('d M') }}</td>
-                                <td>
+                                <td class="whitespace-nowrap">
                                     <x-badge :color="$entry->type === 'pemasukan' ? 'brand' : 'rose'">{{ $entry->typeLabel() }}</x-badge>
                                 </td>
                                 <td class="text-xs">{{ $entry->sourceLabel() }}</td>
@@ -85,7 +114,7 @@
                                     <p class="font-medium text-slate-700">{{ $entry->description }}</p>
                                     <p class="font-mono text-[10px] text-slate-400">{{ $entry->reference }}</p>
                                 </td>
-                                <td class="whitespace-nowrap text-sm font-semibold {{ $entry->type === 'pemasukan' ? 'text-brand-700' : 'text-rose-600' }}">
+                                <td class="whitespace-nowrap text-right text-sm font-semibold {{ $entry->type === 'pemasukan' ? 'text-brand-700' : 'text-rose-600' }}">
                                     {{ $entry->type === 'pemasukan' ? '+' : '−' }} <x-money :amount="$entry->amount" />
                                 </td>
                             </tr>
