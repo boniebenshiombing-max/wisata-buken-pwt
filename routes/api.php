@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Api\PekerjaController;
+use App\Http\Controllers\Api\KeuanganLaporanController;
 
 Route::prefix('v1')->group(function () {
     Route::get('/pengunjung', function () {
@@ -209,5 +210,7 @@ Route::prefix('v1')->group(function () {
                 'data'    => $reservasi,
             ]);
         });
+        Route::get('/keuangan/laporan', [KeuanganLaporanController::class, 'index']);
+        Route::get('/keuangan/laporan/export', [KeuanganLaporanController::class, 'export']);
     });
 });
