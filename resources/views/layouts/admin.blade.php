@@ -78,6 +78,21 @@
                         <span>Pengeluaran</span>
                     </a>
                 </div>
+                <div class="flex flex-col gap-1">
+                    <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#98a7a9]">Promosi</p>
+
+                    <a href="{{ route('admin.promosi.fasilitas.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.promosi.fasilitas.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="landmark" class="size-[18px] shrink-0" />
+                        <span>Fasilitas</span>
+                    </a>
+
+                    <a href="{{ route('admin.promosi.promo.index') }}"
+                       class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {{ request()->routeIs('admin.promosi.promo.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d] hover:bg-[#f2f6f6] hover:text-[#203c3f]' }}">
+                        <x-icon name="sparkles" class="size-[18px] shrink-0" />
+                        <span>Promo</span>
+                    </a>
+                </div>
             </nav>
 
             <div class="border-t border-[#e5ecec] px-3 py-3">
@@ -134,6 +149,11 @@
                         <a href="{{ route('admin.keuangan.laporan.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.laporan.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Laporan</a>
                         <a href="{{ route('admin.keuangan.transaksi.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.transaksi.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Transaksi tiket</a>
                         <a href="{{ route('admin.keuangan.pengeluaran.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.keuangan.pengeluaran.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Pengeluaran</a>
+                    </div>
+                    <div class="my-1 border-t border-[#e5ecec] pt-1">
+                        <p class="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#98a7a9]">Promosi</p>
+                        <a href="{{ route('admin.promosi.fasilitas.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.promosi.fasilitas.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Fasilitas</a>
+                        <a href="{{ route('admin.promosi.promo.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.promosi.promo.*') ? 'bg-[#e8f6f8] font-semibold text-[#0e9aa7]' : 'text-[#5b6b6d]' }}">Promo</a>
                     </div>
                     <form action="{{ route('logout') }}" method="POST" class="mt-1 border-t border-[#e5ecec] pt-1">
                         @csrf
