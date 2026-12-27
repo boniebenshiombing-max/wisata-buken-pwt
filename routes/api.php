@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\User;
 use App\Models\Reservasi;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::get('/pengunjung', function () {
@@ -96,28 +96,28 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::post('/auth/login', function (Request $request) {
-    $validated = $request->validate([
-        'email' => ['required', 'email'],
-        'password' => ['required', 'string'],
-    ]);
+        $validated = $request->validate([
+            'email'    => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
 
-    $user = User::where('email', $validated['email'])->first();
+        $user = User::where('email', $validated['email'])->first();
 
-    if (
-        ! $user
-        || ! Hash::check($validated['password'], $user->password)
-        || ! $user->is_active
-        || ! $user->isAdmin()
-    ) {
+        if (
+            ! $user
+            || ! Hash::check($validated['password'], $user->password)
+            || ! $user->is_active
+            || ! $user->isAdmin()
+        ) {
+            return response()->json([
+                'message' => 'Email atau password tidak valid untuk akun admin.',
+            ], 401);
+        }
+
+        $token = $user->createToken('postman')->plainTextToken;
+
         return response()->json([
-            'message' => 'Email atau password tidak valid untuk akun admin.',
-        ], 401);
-    }
-
-    $token = $user->createToken('postman')->plainTextToken;
-
-    return response()->json([
-        'token' => $token,
+            'token' => $token,
         ]);
     });
 
