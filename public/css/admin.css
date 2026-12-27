@@ -48,7 +48,7 @@ main form {
     margin: 18px 0;
 }
 
-main input,
+main input:not(.bg-transparent),
 main select {
     padding: 9px 12px;
     border: 1px solid #dce5e1;
