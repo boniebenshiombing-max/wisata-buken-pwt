@@ -4,7 +4,12 @@ use App\Models\Reservasi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Route;
+=======
+use App\Http\Controllers\Api\PekerjaController;
+use App\Http\Controllers\Api\KeuanganLaporanController;
+>>>>>>> origin/main
 
 Route::prefix('v1')->group(function () {
     Route::get('/pengunjung', function () {
@@ -12,6 +17,11 @@ Route::prefix('v1')->group(function () {
             'success' => true,
             'message' => 'API Pengunjung berhasil diakses.',
         ]);
+    });
+    Route::middleware(['auth:sanctum', 'role:admin'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::apiResource('pekerja', PekerjaController::class);
     });
     Route::get('/reservasi/homestay', function () {
         return response()->json([
@@ -203,5 +213,7 @@ Route::prefix('v1')->group(function () {
                 'data'    => $reservasi,
             ]);
         });
+        Route::get('/keuangan/laporan', [KeuanganLaporanController::class, 'index']);
+        Route::get('/keuangan/laporan/export', [KeuanganLaporanController::class, 'export']);
     });
 });
