@@ -183,14 +183,19 @@ class ReservasiController extends Controller
             ->with('reservasi_baru', true);
     }
 
-    private function kamarTersedia(array $kamar, CarbonInterface $checkIn, CarbonInterface $checkOut): bool
-    {
+    private function kamarTersedia(
+        array $kamar,
+        CarbonInterface $checkIn,
+        CarbonInterface $checkOut,
+        ?int $excludeReservasiId = null
+    ): bool {
         $reservasiAktif = Reservasi::query()
             ->where('jenis', 'homestay')
             ->where('nama_layanan', $kamar['nama'])
             ->where('status', '!=', Reservasi::STATUS_DIBATALKAN)
             ->whereDate('tanggal_reservasi', '<', $checkOut->toDateString())
             ->whereDate('tanggal_checkout', '>', $checkIn->toDateString())
+            ->when($excludeReservasiId !== null, fn ($query) => $query->where('id', '!=', $excludeReservasiId))
             ->count();
 
         return $reservasiAktif < $kamar['unit'];
@@ -206,6 +211,73 @@ class ReservasiController extends Controller
         return view('pengunjung.reservasi.bukti', [
             'reservasi' => $reservasi,
         ]);
+    }
+
+    public function edit(string $kode): View|RedirectResponse
+    {
+        $reservasi = Reservasi::where('kode_reservasi', strtoupper($kode))->firstOrFail();
+
+        if ($reservasi->status !== Reservasi::STATUS_MENUNGGU || $reservasi->sudah_lunas) {
+            return redirect()->route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi])
+                ->withErrors(['pembaruan' => 'Reservasi hanya bisa diubah saat masih menunggu pembayaran.']);
+        }
+
+        return view('pengunjung.reservasi.edit', ['reservasi' => $reservasi]);
+    }
+
+    public function update(Request $request, string $kode): RedirectResponse
+    {
+        $reservasi = Reservasi::where('kode_reservasi', strtoupper($kode))->firstOrFail();
+
+        if ($reservasi->status !== Reservasi::STATUS_MENUNGGU || $reservasi->sudah_lunas) {
+            return redirect()->route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi])
+                ->withErrors(['pembaruan' => 'Reservasi hanya bisa diubah saat masih menunggu pembayaran.']);
+        }
+
+        $rules = [
+            'nama_tamu' => ['required', 'string', 'min:2', 'max:120'],
+            'no_hp' => ['required', 'string', 'min:8', 'max:20'],
+            'tanggal_reservasi' => ['required', 'date', 'after_or_equal:today'],
+            'jumlah_tamu' => ['required', 'integer', 'min:1', 'max:200'],
+        ];
+
+        if ($reservasi->jenis === 'homestay') {
+            $rules['tanggal_checkout'] = ['required', 'date', 'after:tanggal_reservasi'];
+            $rules['jumlah_tamu'] = ['required', 'integer', 'min:1', 'max:10'];
+        } elseif ($reservasi->nama_layanan === 'Tiket Rombongan') {
+            $rules['jumlah_tamu'] = ['required', 'integer', 'min:10', 'max:200'];
+        }
+
+        $data = $request->validate($rules);
+
+        if ($reservasi->jenis === 'homestay') {
+            $kamar = collect($this->homestayOptions())->firstWhere('nama', $reservasi->nama_layanan);
+            $checkIn = Carbon::parse($data['tanggal_reservasi']);
+            $checkOut = Carbon::parse($data['tanggal_checkout']);
+
+            if (! $kamar || ! $this->kamarTersedia($kamar, $checkIn, $checkOut, $reservasi->id)) {
+                return back()->withInput()->withErrors([
+                    'tanggal_reservasi' => 'Kamar tidak tersedia pada rentang tanggal tersebut.',
+                ]);
+            }
+
+            $totalHarga = max(1, $checkIn->diffInDays($checkOut)) * $reservasi->harga_per_malam;
+        } else {
+            $data['tanggal_checkout'] = null;
+            $totalHarga = (int) $data['jumlah_tamu'] * $reservasi->harga_per_malam;
+        }
+
+        $reservasi->update([
+            'nama_tamu' => $data['nama_tamu'],
+            'no_hp' => $data['no_hp'],
+            'tanggal_reservasi' => $data['tanggal_reservasi'],
+            'tanggal_checkout' => $data['tanggal_checkout'] ?? null,
+            'jumlah_tamu' => $data['jumlah_tamu'],
+            'total_harga' => $totalHarga,
+        ]);
+
+        return redirect()->route('pengunjung.reservasi.bukti', ['kode' => $reservasi->kode_reservasi])
+            ->with('pembaruan_sukses', 'Detail reservasi berhasil diperbarui.');
     }
 
     public function batalkan(string $kode): RedirectResponse

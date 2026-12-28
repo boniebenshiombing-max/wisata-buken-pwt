@@ -12,5 +12,7 @@ Route::prefix('reservasi')->name('pengunjung.reservasi.')->group(function () {
     Route::post('/homestay', [ReservasiController::class, 'storeHomestay'])->name('homestay.store');
     Route::get('/cek', [ReservasiController::class, 'cekKode'])->name('cek');
     Route::get('/bukti/{kode}', [ReservasiController::class, 'bukti'])->name('bukti');
+    Route::get('/bukti/{kode}/edit', [ReservasiController::class, 'edit'])->name('edit');
+    Route::put('/bukti/{kode}', [ReservasiController::class, 'update'])->name('update');
     Route::patch('/bukti/{kode}/batalkan', [ReservasiController::class, 'batalkan'])->name('batalkan');
 });

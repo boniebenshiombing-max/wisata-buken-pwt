@@ -11,6 +11,17 @@
     <section class="mx-auto flex w-full max-w-[1000px] flex-col gap-7 px-6 pb-16 pt-10">
         <x-pengunjung.stepper :current-step="$reservasi->sudah_lunas ? 4 : 3" />
 
+        @if (session('pembaruan_sukses'))
+            <div class="rounded-xl border border-[#286343]/20 bg-[#ebf5ee] px-4 py-3 text-[13px] font-medium text-[#286343]">
+                {{ session('pembaruan_sukses') }}
+            </div>
+        @endif
+        @if ($errors->has('pembaruan'))
+            <div class="rounded-xl border border-[#e74434]/30 bg-[#f1ced6]/40 px-4 py-3 text-[13px] text-[#e74434]">
+                {{ $errors->first('pembaruan') }}
+            </div>
+        @endif
+
         <div class="overflow-hidden rounded-2xl border border-[#e5ecec] bg-white shadow-xs">
             {{-- Header Status --}}
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e5ecec] bg-[#f7f9fa] px-6 py-5">
@@ -155,6 +166,10 @@
                         @endif
 
                         @if ($reservasi->status === \App\Models\Reservasi::STATUS_MENUNGGU && ! $reservasi->sudah_lunas)
+                            <a href="{{ route('pengunjung.reservasi.edit', ['kode' => $reservasi->kode_reservasi]) }}"
+                               class="flex w-full items-center justify-center rounded-xl border border-[#16b8c4] bg-white px-4 py-2 text-[13px] font-semibold text-[#0e9aa7] transition hover:bg-[#f0fbfc]">
+                                Ubah Detail Reservasi
+                            </a>
                             <form method="POST" action="{{ route('pengunjung.reservasi.batalkan', ['kode' => $reservasi->kode_reservasi]) }}" onsubmit="return confirm('Batalkan reservasi ini?')">
                                 @csrf
                                 @method('PATCH')

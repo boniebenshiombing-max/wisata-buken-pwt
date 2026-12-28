@@ -84,7 +84,7 @@
                             href="{{ route('pengunjung.reservasi.homestay') }}"
                             class="flex w-full items-center justify-center rounded-2xl bg-[#16b8c4] px-4 py-3.5 text-[15px] font-bold leading-6 text-white shadow-xs transition hover:bg-[#0e9aa7]"
                         >
-                            Reservasi Penginapan
+                            Reservasi
                         </a>
 
                         <a href="{{ route('home') }}" class="mt-3 text-center text-[13px] font-semibold text-[#6b7280] hover:text-[#111827]">

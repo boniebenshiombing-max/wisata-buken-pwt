@@ -6,6 +6,12 @@
 
 @section('content')
 
+    @if (session('crud_sukses'))
+        <div class="rounded-xl border border-[#286343]/20 bg-[#ebf5ee] px-4 py-3 text-[13px] font-medium text-[#286343]">
+            {{ session('crud_sukses') }}
+        </div>
+    @endif
+
     @if (session('pembayaran_sukses'))
         <div class="rounded-xl border border-[#286343]/20 bg-[#ebf5ee] px-4 py-3 text-[13px] font-medium text-[#286343]">
             {{ session('pembayaran_sukses') }}
@@ -56,6 +62,7 @@
                 </a>
             @endif
         </div>
+        <a href="{{ route('admin.reservasi-tiket.create') }}" class="inline-flex h-[42px] items-center rounded-lg bg-[#286343] px-4 text-[12px] font-semibold text-white transition hover:bg-[#245b3f]" style="color: #ffffff;">Tambah reservasi</a>
     </form>
 
     {{-- Tabel Tamu & Konfirmasi Pembayaran --}}
@@ -106,7 +113,7 @@
                         </span>
                     </div>
 
-                    <div class="flex w-[180px] shrink-0 items-center gap-2">
+                    <div class="flex w-[180px] shrink-0 flex-col items-start gap-2">
                         @if ($item->sudah_lunas)
                             <span class="inline-flex items-center gap-1.5 rounded-[6px] bg-[#ebf5ee] px-2.5 py-1 text-[11px] font-semibold text-[#286343]">
                                 Lunas • {{ $item->metode_pembayaran }}
@@ -125,6 +132,16 @@
                                 Konfirmasi Bayar
                             </button>
                         @endif
+                        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                            <a href="{{ route('admin.reservasi-tiket.edit', $item) }}" class="admin-reservation-edit-link inline-flex h-8 items-center rounded-md bg-white px-2.5 font-semibold text-[#0e9aa7] no-underline hover:bg-[#f0fbfc]" style="text-decoration: none;">Ubah</a>
+                            @if ($item->status !== \App\Models\Reservasi::STATUS_DIBATALKAN)
+                                <form method="POST" action="{{ route('admin.reservasi-tiket.destroy', $item) }}" style="margin: 0;" onsubmit="return confirm('Hapus reservasi ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="admin-reservation-delete-button inline-flex h-8 items-center rounded-md px-2.5 font-semibold no-underline" style="text-decoration: none; white-space: nowrap;">Hapus</button>
+                                </form>
+                            @endif
+                        </div>
                     </div>
                 </div>
             @empty
@@ -139,9 +156,6 @@
     <div class="flex flex-wrap items-center justify-between gap-4 px-2 sm:px-[22px] py-2">
         <p class="text-[12px] text-[#738487]">
             Menampilkan daftar tamu
-            @if ($reservasis->total() > 0)
-                ({{ $reservasis->firstItem() }}–{{ $reservasis->lastItem() }} dari {{ $reservasis->total() }})
-            @endif
         </p>
 
         <div class="flex items-center gap-2">

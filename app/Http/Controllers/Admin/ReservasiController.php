@@ -15,9 +15,7 @@ use Illuminate\View\View;
 
 class ReservasiController extends Controller
 {
-    public function __construct(private readonly FinanceService $finance)
-    {
-    }
+    public function __construct(private readonly FinanceService $finance) {}
 
     public function index(Request $request): View
     {
@@ -25,6 +23,7 @@ class ReservasiController extends Controller
         $status = $request->query('status', 'Semua status');
 
         $reservasis = Reservasi::query()
+            ->where('jenis', 'homestay')
             ->where('status', '!=', Reservasi::STATUS_DIBATALKAN)
             ->filter($search, $status)
             ->orderByRaw('CASE WHEN status_pembayaran = ? THEN 0 ELSE 1 END', [Reservasi::PEMBAYARAN_MENUNGGU])
@@ -34,6 +33,7 @@ class ReservasiController extends Controller
             ->withQueryString();
 
         $pendingBadgeCount = Reservasi::query()
+            ->where('jenis', 'homestay')
             ->where('status_pembayaran', Reservasi::PEMBAYARAN_MENUNGGU)
             ->where('status', '!=', Reservasi::STATUS_DIBATALKAN)
             ->count();
