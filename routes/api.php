@@ -1,15 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\KeuanganLaporanController;
+use App\Http\Controllers\Api\PekerjaController;
 use App\Models\Reservasi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-<<<<<<< HEAD
 use Illuminate\Support\Facades\Route;
-=======
-use App\Http\Controllers\Api\PekerjaController;
-use App\Http\Controllers\Api\KeuanganLaporanController;
->>>>>>> origin/main
 
 Route::prefix('v1')->group(function () {
     Route::get('/pengunjung', function () {
