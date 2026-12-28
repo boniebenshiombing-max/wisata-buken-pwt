@@ -14,7 +14,7 @@
                 <ul class="flex flex-col gap-2 text-[12px] leading-4 text-[#d1fae5]/80">
                     <li><a href="{{ route('beranda') }}" class="hover:text-white">Beranda</a></li>
                     <li><a href="{{ route('pengunjung.reservasi.tiket') }}" class="hover:text-white">Tiket Kolam Renang</a></li>
-                    <li><a href="{{ route('pengunjung.reservasi.homestay') }}" class="hover:text-white">Penginapan</a></li>
+                    <li><a href="{{ route('pengunjung.reservasi.homestay') }}" class="hover:text-white">Reservasi</a></li>
                     <li><a href="{{ route('login') }}" class="hover:text-white">Portal Pengelola</a></li>
                 </ul>
             </div>

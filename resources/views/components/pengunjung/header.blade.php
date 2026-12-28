@@ -14,7 +14,7 @@
             <a href="{{ route('beranda') }}" class="text-[#4b5563] transition hover:text-[#286343]">Beranda</a>
             <a href="{{ route('facilities.index') }}" class="transition {{ request()->routeIs('facilities.*') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Fasilitas</a>
             <a href="{{ route('pengunjung.reservasi.tiket') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.tiket') || request()->routeIs('pengunjung.reservasi.index') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Tiket Kolam</a>
-            <a href="{{ route('pengunjung.reservasi.homestay') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Penginapan</a>
+            <a href="{{ route('pengunjung.reservasi.homestay') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Reservasi</a>
             <a href="{{ route('login') }}" class="text-[#4b5563] transition hover:text-[#286343]">Masuk</a>
         </nav>
 
@@ -33,7 +33,7 @@
         <a href="{{ route('beranda') }}" class="{{ request()->routeIs('beranda') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Beranda</a>
         <a href="{{ route('facilities.index') }}" class="{{ request()->routeIs('facilities.*') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Fasilitas</a>
         <a href="{{ route('pengunjung.reservasi.tiket') }}" class="{{ request()->routeIs('pengunjung.reservasi.tiket') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Tiket Kolam</a>
-        <a href="{{ route('pengunjung.reservasi.homestay') }}" class="{{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Penginapan</a>
+        <a href="{{ route('pengunjung.reservasi.homestay') }}" class="{{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Reservasi</a>
         <a href="{{ route('login') }}" class="text-[#4b5563]">Masuk</a>
     </nav>
 </header>
