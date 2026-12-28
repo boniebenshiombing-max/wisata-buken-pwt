@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\FacilityApiController;
 use App\Http\Controllers\Api\KeuanganLaporanController;
 use App\Http\Controllers\Api\PekerjaController;
+use App\Http\Controllers\Api\PromoApiController;
 use App\Models\Reservasi;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -15,6 +17,11 @@ Route::prefix('v1')->group(function () {
             'message' => 'API Pengunjung berhasil diakses.',
         ]);
     });
+    Route::get('/fasilitas', [FacilityApiController::class, 'index']);
+    Route::get('/fasilitas/{slug}', [FacilityApiController::class, 'show']);
+    Route::get('/promo', [PromoApiController::class, 'index']);
+    Route::get('/promo/{id}', [PromoApiController::class, 'show'])->whereNumber('id');
+
     Route::middleware(['auth:sanctum', 'role:admin'])
     ->prefix('admin')
     ->group(function () {
@@ -212,5 +219,7 @@ Route::prefix('v1')->group(function () {
         });
         Route::get('/keuangan/laporan', [KeuanganLaporanController::class, 'index']);
         Route::get('/keuangan/laporan/export', [KeuanganLaporanController::class, 'export']);
+        Route::get('/fasilitas', [FacilityApiController::class, 'adminIndex']);
+        Route::get('/promo', [PromoApiController::class, 'adminIndex']);
     });
 });

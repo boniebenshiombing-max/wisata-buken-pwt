@@ -12,6 +12,7 @@
 
         <nav class="hidden md:flex items-center gap-8 text-[14px] leading-5" aria-label="Navigasi Pengunjung">
             <a href="{{ route('beranda') }}" class="text-[#4b5563] transition hover:text-[#286343]">Beranda</a>
+            <a href="{{ route('facilities.index') }}" class="transition {{ request()->routeIs('facilities.*') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Fasilitas</a>
             <a href="{{ route('pengunjung.reservasi.tiket') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.tiket') || request()->routeIs('pengunjung.reservasi.index') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Tiket Kolam</a>
             <a href="{{ route('pengunjung.reservasi.homestay') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Penginapan</a>
             <a href="{{ route('login') }}" class="text-[#4b5563] transition hover:text-[#286343]">Masuk</a>
@@ -28,4 +29,11 @@
             </div>
         @endif
     </div>
+    <nav class="mt-3 flex items-center gap-4 overflow-x-auto border-t border-[#f3f4f6] pt-3 text-[13px] whitespace-nowrap md:hidden" aria-label="Navigasi Pengunjung Mobile">
+        <a href="{{ route('beranda') }}" class="{{ request()->routeIs('beranda') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Beranda</a>
+        <a href="{{ route('facilities.index') }}" class="{{ request()->routeIs('facilities.*') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Fasilitas</a>
+        <a href="{{ route('pengunjung.reservasi.tiket') }}" class="{{ request()->routeIs('pengunjung.reservasi.tiket') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Tiket Kolam</a>
+        <a href="{{ route('pengunjung.reservasi.homestay') }}" class="{{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563]' }}">Penginapan</a>
+        <a href="{{ route('login') }}" class="text-[#4b5563]">Masuk</a>
+    </nav>
 </header>
