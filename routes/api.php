@@ -1,14 +1,14 @@
 <?php
 
+use App\Http\Controllers\Api\FacilityApiController;
+use App\Http\Controllers\Api\KeuanganLaporanController;
+use App\Http\Controllers\Api\PekerjaController;
+use App\Http\Controllers\Api\PromoApiController;
 use App\Models\Reservasi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\PekerjaController;
-use App\Http\Controllers\Api\KeuanganLaporanController;
-use App\Http\Controllers\Api\FacilityApiController;
-use App\Http\Controllers\Api\PromoApiController;
 
 Route::prefix('v1')->group(function () {
     Route::get('/pengunjung', function () {
