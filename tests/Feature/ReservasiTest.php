@@ -31,12 +31,13 @@ class ReservasiTest extends TestCase
         $response->assertOk();
         $response->assertSee('Indra Wijayanto');
         $response->assertSee('BKN-20261024-0001');
+        $response->assertDontSee('Rina Wulandari');
 
         $byCode = $this->get(route('admin.reservasi.index', [
-            'q' => 'BKN-20261017-0004',
+            'q' => 'BKN-20261024-0002',
         ]));
         $byCode->assertOk();
-        $byCode->assertSee('Rina Wulandari');
+        $byCode->assertSee('Siti Aminah');
         $byCode->assertDontSee('Indra Wijayanto');
     }
 

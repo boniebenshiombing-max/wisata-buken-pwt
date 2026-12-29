@@ -1,7 +1,7 @@
-FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
+FROM dunglas/frankenphp:1-php8.3-bookworm AS php-base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions gd intl pdo_mysql zip
+    && install-php-extensions gd intl pdo_mysql pdo_pgsql zip opcache bcmath
 
 WORKDIR /app
 
@@ -26,6 +26,7 @@ RUN mkdir -p \
         storage/framework/views \
         storage/app/private/keuangan \
         storage/app/public \
+        storage/logs \
         bootstrap/cache \
     && composer dump-autoload --no-dev --classmap-authoritative
 
@@ -61,5 +62,7 @@ ENV PORT=80 \
     QUEUE_CONNECTION=sync
 
 USER www-data
+
+RUN php artisan view:cache
 
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
