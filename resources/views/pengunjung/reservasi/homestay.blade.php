@@ -6,29 +6,29 @@
 @php($footerVariant = 'homestay')
 
 @section('content')
-    <x-pengunjung.hero-reservasi image="images/hero-homestay.png" height-class="min-h-[190px] py-6" />
+    <x-pengunjung.hero-reservasi image="images/hero-homestay.png" height-class="min-h-[160px] py-6 sm:min-h-[190px]" />
 
-    <section class="mx-auto flex w-full max-w-[1315px] flex-col gap-7 px-6 pb-16 pt-10 md:px-16">
+    <section class="mx-auto flex w-full max-w-[1315px] flex-col gap-5 px-4 pb-12 pt-6 sm:gap-7 sm:px-6 sm:pb-16 sm:pt-10 md:px-16">
         <x-pengunjung.stepper :current-step="2" />
 
-        <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
             <x-pengunjung.category-tabs :active-tab="$activeTab" />
 
-            <form method="GET" action="{{ route('pengunjung.reservasi.cek') }}" class="flex items-center gap-2">
+            <form method="GET" action="{{ route('pengunjung.reservasi.cek') }}" class="flex w-full items-center gap-2 sm:w-auto">
                 <input
                     type="text"
                     name="kode"
                     placeholder="Cek kode reservasi (BKN-...)"
-                    class="h-10 w-56 rounded-xl border border-[#e5e7eb] bg-white px-3 text-[13px] text-[#111827] placeholder:text-[#9ca3af] focus:border-[#16b8c4] focus:outline-none"
+                    class="h-10 min-w-0 flex-1 rounded-xl border border-[#e5e7eb] bg-white px-3 text-[13px] text-[#111827] placeholder:text-[#9ca3af] focus:border-[#16b8c4] focus:outline-none sm:w-56 sm:flex-none"
                 >
-                <button type="submit" class="h-10 rounded-xl border border-[#16b8c4] px-4 text-[13px] font-semibold text-[#0e9aa7] transition hover:bg-[#f0fbfc]">
+                <button type="submit" class="h-10 shrink-0 rounded-xl border border-[#16b8c4] px-4 text-[13px] font-semibold text-[#0e9aa7] transition hover:bg-[#f0fbfc]">
                     Cek Kode
                 </button>
             </form>
         </div>
 
         @if ($errors->any())
-            <div class="rounded-xl border border-[#e74434]/30 bg-[#f1ced6]/40 px-5 py-4 text-[13px] text-[#e74434]">
+            <div class="rounded-xl border border-[#e74434]/30 bg-[#f1ced6]/40 px-4 py-3 text-[13px] text-[#e74434] sm:px-5 sm:py-4">
                 <ul class="list-disc pl-5">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -37,13 +37,13 @@
             </div>
         @endif
 
-        <form id="homestay-booking-form" method="POST" action="{{ route('pengunjung.reservasi.homestay.store') }}" class="grid w-full grid-cols-1 gap-8 lg:grid-cols-12">
+        <form id="homestay-booking-form" method="POST" action="{{ route('pengunjung.reservasi.homestay.store') }}" class="grid w-full grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
             @csrf
 
             {{-- Kolom Kiri: Pilihan Kamar & Form Tamu --}}
-            <div class="flex flex-col gap-6 lg:col-span-7">
+            <div class="flex flex-col gap-5 sm:gap-6 lg:col-span-7">
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2.5">
                         <h2 class="text-[18px] font-bold leading-7 text-[#111827]">Pilih Kamar</h2>
                         <span class="rounded-full bg-[#d1fae5] px-2 py-0.5 text-[11px] font-semibold text-[#065f46]">
                             • Tersedia
@@ -56,7 +56,7 @@
                     @foreach ($homestayOptions as $room)
                         @php($isSelected = $selectedSlug === $room['slug'])
                         <label
-                            class="flex cursor-pointer items-center justify-between rounded-xl p-[18px] transition {{ $isSelected ? 'border-2 border-[#16b8c4] bg-[#f2fbfc] shadow-xs' : 'border border-[#e5e7eb] bg-white hover:border-[#16b8c4]/50' }}"
+                            class="flex cursor-pointer flex-col items-start gap-2.5 rounded-xl p-4 transition sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:p-[18px] {{ $isSelected ? 'border-2 border-[#16b8c4] bg-[#f2fbfc] shadow-xs' : 'border border-[#e5e7eb] bg-white hover:border-[#16b8c4]/50' }}"
                             data-room-card
                             data-room-name="{{ $room['nama'] }}"
                             data-room-price="{{ $room['harga'] }}"
@@ -68,7 +68,7 @@
                                 class="sr-only"
                                 @checked($isSelected)
                             >
-                            <div class="flex items-center gap-3.5">
+                            <div class="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:gap-3.5">
                                 @if ($isSelected)
                                     <span class="room-radio flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#16b8c4]">
                                         <img src="{{ asset('icons/radio-check.svg') }}" alt="" class="size-4">
@@ -85,13 +85,13 @@
                                     class="h-14 w-16 shrink-0 rounded-lg object-contain"
                                 >
 
-                                <div class="flex flex-col gap-0.5">
-                                    <span class="text-[16px] font-bold leading-6 text-[#111827]">{{ $room['nama'] }}</span>
+                                <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                                    <span class="text-[15px] font-bold leading-6 text-[#111827] sm:text-[16px]">{{ $room['nama'] }}</span>
                                     <span class="text-[12px] leading-4 text-[#6b7280]">{{ $room['deskripsi'] }}</span>
                                 </div>
                             </div>
 
-                            <span class="text-right text-[16px] font-extrabold leading-6 {{ $isSelected ? 'text-[#1f664a]' : 'text-[#1f2937] font-bold' }}">
+                            <span class="w-full pl-8 text-left text-[15px] leading-6 sm:w-auto sm:shrink-0 sm:pl-0 sm:text-right sm:text-[16px] {{ $isSelected ? 'font-extrabold text-[#1f664a]' : 'font-bold text-[#1f2937]' }}">
                                 Rp{{ number_format($room['harga'], 0, ',', '.') }}
                             </span>
                         </label>
@@ -99,7 +99,7 @@
                 </div>
 
                 {{-- Form Input Tamu --}}
-                <div class="flex flex-col gap-4 pt-3">
+                <div class="flex flex-col gap-4 pt-2 sm:pt-3">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div class="flex flex-col gap-1.5">
                             <label for="check_in" class="text-[12px] font-semibold leading-4 text-[#374151]">
@@ -170,23 +170,23 @@
 
             {{-- Kolom Kanan: Ringkasan Pesanan & Info Bayar di Tempat --}}
             <aside class="lg:col-span-5">
-                <div class="flex flex-col rounded-2xl border border-[#f3f4f6] bg-white p-[25px] shadow-xs">
+                <div class="flex flex-col rounded-2xl border border-[#f3f4f6] bg-white p-5 shadow-xs sm:p-[25px]">
                     <h3 class="text-[18px] font-bold leading-7 text-[#111827]">Ringkasan Pesanan</h3>
 
                     <div class="flex flex-col gap-3.5 pt-5">
-                        <div class="flex items-center justify-between text-[14px] leading-5">
+                        <div class="flex items-center justify-between gap-2 text-[14px] leading-5">
                             <span id="summary-room-name" class="text-[#4b5563]">Pondok Anggrek</span>
-                            <span id="summary-nights" class="font-bold text-[#111827]">2 malam</span>
+                            <span id="summary-nights" class="shrink-0 font-bold text-[#111827]">2 malam</span>
                         </div>
 
-                        <div class="flex items-center justify-between border-b border-[#f3f4f6] pb-4 text-[14px] leading-5">
+                        <div class="flex items-center justify-between gap-2 border-b border-[#f3f4f6] pb-4 text-[14px] leading-5">
                             <span class="text-[#4b5563]">Harga / malam</span>
-                            <span id="summary-price-per-night" class="font-bold text-[#111827]">Rp450.000</span>
+                            <span id="summary-price-per-night" class="shrink-0 font-bold text-[#111827]">Rp450.000</span>
                         </div>
 
-                        <div class="flex items-center justify-between pt-1 pb-4">
+                        <div class="flex items-center justify-between gap-2 pt-1 pb-4">
                             <span class="text-[16px] font-bold leading-6 text-[#374151]">Total</span>
-                            <span id="summary-total-price" class="text-[20px] font-extrabold leading-7 text-[#1b6b50]">Rp900.000</span>
+                            <span id="summary-total-price" class="shrink-0 text-[18px] font-extrabold leading-7 text-[#1b6b50] sm:text-[20px]">Rp900.000</span>
                         </div>
                     </div>
 

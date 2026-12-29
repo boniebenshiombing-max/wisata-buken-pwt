@@ -18,7 +18,7 @@
         </div>
 
         @if (! $loop->last)
-            <div class="mx-4 h-[2px] flex-1 {{ $number < $currentStep ? 'bg-[#16b8c4]' : 'bg-[#e5e7eb]' }}"></div>
+            <div class="mx-2 h-[2px] flex-1 sm:mx-4 {{ $number < $currentStep ? 'bg-[#16b8c4]' : 'bg-[#e5e7eb]' }}"></div>
         @endif
     @endforeach
 </div>
