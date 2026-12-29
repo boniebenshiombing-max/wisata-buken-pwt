@@ -1,8 +1,8 @@
 @props(['variant' => 'tiket'])
 
-<footer class="w-full {{ $variant === 'homestay' ? 'bg-[#245b3f]' : 'bg-[#286343]' }} px-6 md:px-10 pt-14 pb-8 text-white">
-    <div class="mx-auto flex max-w-[1280px] flex-col gap-10 px-2 md:px-6">
-        <div class="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+<footer class="w-full {{ $variant === 'homestay' ? 'bg-[#245b3f]' : 'bg-[#286343]' }} px-4 pt-10 pb-8 text-white sm:px-6 sm:pt-14 md:px-10">
+    <div class="mx-auto flex max-w-[1280px] flex-col gap-8 px-0 sm:gap-10 sm:px-2 md:px-6">
+        <div class="grid grid-cols-1 gap-7 border-b border-white/10 pb-8 sm:grid-cols-2 sm:gap-8 sm:pb-10 lg:grid-cols-4">
             <div>
                 <p class="max-w-[260px] text-[12px] leading-[19.5px] text-[#d1fae5]/75">
                     Wisata alam, rekreasi, dan kebersamaan di Banyumas.
