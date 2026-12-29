@@ -43,6 +43,35 @@ main a {
     font-weight: 500;
 }
 
+main a.admin-reservation-edit-link {
+    background-color: rgba(14, 154, 167, 0.5);
+    border: 0;
+    color: #07535b;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+main a.admin-reservation-edit-link:hover,
+main a.admin-reservation-edit-link:focus-visible {
+    background-color: #0b7d8a;
+    border-color: #0b7d8a;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+main button.admin-reservation-delete-button {
+    background-color: rgba(197, 48, 48, 0.5);
+    border: 0;
+    color: #7f1d1d;
+    transition: background-color 150ms ease;
+}
+
+main button.admin-reservation-delete-button:hover,
+main button.admin-reservation-delete-button:focus-visible {
+    background-color: #a61b1b;
+    color: #ffffff;
+}
+
 /* Form pencarian dan filter */
 main form {
     margin: 18px 0;

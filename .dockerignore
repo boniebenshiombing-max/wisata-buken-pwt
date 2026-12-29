@@ -18,4 +18,5 @@ storage/framework/views/*
 storage/app/*
 bootstrap/cache/*.php
 tests
+database/database.sqlite
 .phpunit.result.cache
